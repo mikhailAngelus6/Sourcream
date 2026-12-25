@@ -1,0 +1,62 @@
+<header class="sticky top-0 z-50 w-full py-3 backdrop-blur-md">
+	<div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+		<!-- Brand: original logo (unchanged) -->
+		<a href="/" class="flex items-center flex-shrink-0 group py-0.5" aria-label="Sourcream — Anime Streaming">
+			<img src="/assets/images/logo-anime-transparent.png" alt="Sourcream" class="h-9 sm:h-11 md:h-12 w-auto object-contain hidden dark:block transition-transform duration-300 group-hover:-translate-y-0.5">
+			<img src="/assets/images/logo-anime-light.png" alt="Sourcream" class="h-9 sm:h-11 md:h-12 w-auto object-contain block dark:hidden transition-transform duration-300 group-hover:-translate-y-0.5">
+		</a>
+
+		<!-- Nav links -->
+		<nav class="hidden lg:flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide">
+			<a href="/terbaru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Latest</a>
+			<a href="/musim-baru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Newest</a>
+			<a href="/populer" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Popular</a>
+			<a href="/komik" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Comics</a>
+			<a href="/movies?order=terbaru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors whitespace-nowrap">Movie Latest</a>
+			<a href="/movies?order=populer" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors whitespace-nowrap">Movie Popular</a>
+			<a href="/docs" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Docs</a>
+			<% if (!(typeof currentUser !== 'undefined' && currentUser)) { %>
+				<a href="/login" class="kryo-btn-accent header-signin-icon" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></a>
+			<% } %>
+		</nav>
+
+		<!-- Right side controls -->
+		<div class="flex items-center gap-2">
+			<button id="headerSearchBackdrop" type="button" aria-label="Close search" class="header-search-backdrop" tabindex="-1"></button>
+			<form id="headerSearchForm" action="/pencarian" method="GET" class="header-search-form flex items-center overflow-visible opacity-0 -translate-x-2 pointer-events-none" aria-hidden="true">
+				<div class="relative w-[min(58vw,280px)]">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50">
+						<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+					</svg>
+					<input id="headerSearchInput" name="q" type="search" placeholder="Search anime" autocomplete="off" class="w-full rounded-full py-2 pl-9 pr-3 text-xs font-semibold outline-none" tabindex="-1">
+					<div id="headerSearchSuggestions" class="search-suggestions absolute left-0 right-0 top-full z-[60] mt-2 hidden overflow-hidden rounded-lg border border-[var(--k-border)] bg-[var(--k-card)]"></div>
+				</div>
+			</form>
+			<button id="openSearchModal" type="button" aria-label="Open anime search" aria-expanded="false" aria-controls="headerSearchForm" class="header-action-icon inline-flex items-center justify-center cursor-pointer transition-colors" title="Search">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 flex-shrink-0">
+					<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+				</svg>
+			</button>
+
+			<% if (typeof currentUser !== 'undefined' && currentUser) { %>
+				<a href="/watchlist" aria-label="Open watchlist" title="Watchlist" class="header-action-icon inline-flex items-center justify-center cursor-pointer">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3.75h12a1 1 0 0 1 1 1v16l-7-4-7 4v-16a1 1 0 0 1 1-1Z" /></svg>
+				</a>
+				<form action="/logout" method="POST" class="m-0">
+					<button type="submit" class="header-action-icon header-action-logout inline-flex items-center justify-center cursor-pointer" aria-label="Logout" title="Logout">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 8.25V5.625A2.625 2.625 0 0 0 13.125 3h-6.75A2.625 2.625 0 0 0 3.75 5.625v12.75A2.625 2.625 0 0 0 6.375 21h6.75a2.625 2.625 0 0 0 2.625-2.625V15.75M10.5 12h10.125m0 0-3.375-3.375M20.625 12l-3.375 3.375" /></svg>
+					</button>
+				</form>
+			<% } else { %>
+				<a href="/login" class="kryo-btn-accent header-signin-icon lg:hidden" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></a>
+			<% } %>
+
+			<button id="cover-censor-toggle" type="button" class="header-action-icon cover-censor-toggle inline-flex items-center justify-center rounded-lg cursor-pointer" data-user-id="<%= typeof currentUser !== 'undefined' && currentUser ? currentUser.id : '' %>" data-censor-enabled="<%= typeof currentUser !== 'undefined' && currentUser ? currentUser.censor_mature_covers : '' %>" aria-label="Censor mature covers" aria-pressed="false" title="Censor mature covers">
+				<svg class="censor-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.5-6 9.75-6 9.75 6 9.75 6-3.5 6-9.75 6-9.75-6-9.75-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+				<svg class="censor-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 6.2A10.9 10.9 0 0 1 12 6c6.25 0 9.75 6 9.75 6a15.7 15.7 0 0 1-3.1 3.65M6.2 6.2C3.7 7.8 2.25 12 2.25 12s3.5 6 9.75 6c1.25 0 2.38-.25 3.4-.66"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+			</button>
+
+		</div>
+	</div>
+</header>

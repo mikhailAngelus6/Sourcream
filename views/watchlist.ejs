@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= site_title %></title>
+  <meta name="description" content="<%= site_desc %>">
+  <meta name="keywords" content="<%= site_keyword %>">
+  <meta property="og:title" content="<%= site_title %>">
+  <meta property="og:description" content="<%= site_desc %>">
+  <meta property="og:url" content="https://<%= site_url %>">
+  <meta property="og:image" content="https://<%= site_url %>/assets/images/og.png">
+  <%- include('partials/head'); %>
+</head>
+<body class="bg-[#EAE7DE] dark:bg-[#111216] text-black dark:text-white min-h-screen flex flex-col font-sans">
+  <%- include('partials/header'); %>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 md:py-6 flex flex-col gap-6">
+    <div class="w-full flex items-center">
+      <button onclick="goBack('/')" class="flex-shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--k-border)] bg-[var(--k-card)] text-[var(--k-fg)] font-semibold text-xs cursor-pointer whitespace-nowrap">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+        <span>Back</span>
+      </button>
+    </div>
+
+    <section class="w-full flex items-center justify-between gap-4 pb-3 border-b border-[var(--k-border)]">
+      <div>
+        <h1 class="text-lg sm:text-xl font-normal tracking-wide text-[var(--k-fg)] leading-tight">Watchlist</h1>
+        <p class="text-[11px] sm:text-xs text-[var(--k-muted)] mt-0.5">Your saved anime, organized by watch status</p>
+      </div>
+      <span id="watchlistVisibleCount" class="watchlist-count"><%= data.length %> anime</span>
+    </section>
+
+    <section class="watchlist-filter-section" aria-label="Filter watchlist status">
+      <div class="watchlist-filter-label">
+        <h2>Status Filter</h2>
+        <p id="watchlistFilterSummary">Showing all anime</p>
+      </div>
+      <div class="watchlist-filter-options" role="group" aria-label="Filter anime by status">
+        <% const filters = [['all', 'All'], ['planned', 'Planned'], ['watching', 'On Watch'], ['watched', 'Watched'], ['on_hold', 'On Hold'], ['dropped', 'Dropped']]; %>
+        <% filters.forEach(([status, label], index) => { %>
+          <button type="button" data-watchlist-filter="<%= status %>" aria-pressed="<%= index === 0 ? 'true' : 'false' %>" class="watchlist-filter">
+            <span data-filter-check aria-hidden="true" class="<%= index === 0 ? '' : 'hidden' %>">✓</span><%= label %>
+          </button>
+        <% }) %>
+      </div>
+    </section>
+
+    <% if (data.length) { %>
+      <section class="w-full">
+        <div id="watchlistGrid" class="watchlist-grid">
+          <% data.forEach(item => { %>
+            <a href="/anime/<%= item.anime_slug %>" data-watchlist-item data-watchlist-status="<%= item.status || 'planned' %>" class="neo-card watchlist-anime-card group flex flex-col bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] relative">
+              <div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+                <img src="<%= item.image || '/assets/images/no-img.jpg' %>" alt="<%= item.title %>" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg'">
+                <div class="watchlist-status-badge absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[var(--k-accent)] text-white text-[10px] font-bold uppercase border border-white/20">
+                  <%= ({ planned: 'Planned', watching: 'On Watch', watched: 'Watched', on_hold: 'On Hold', dropped: 'Dropped' }[item.status] || 'Planned') %>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span class="watchlist-play-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5c0-.8.86-1.3 1.55-.9l9.2 5.5a1.05 1.05 0 0 1 0 1.8l-9.2 5.5A1.05 1.05 0 0 1 8 16.5z"/></svg></span>
+                </div>
+              </div>
+              <div class="watchlist-card-body">
+                <h3><%= item.title %></h3>
+                <div class="watchlist-card-meta">
+                  <span><%= Number(item.progressEpisode) > 0 ? `Up to episode ${item.progressEpisode}` : 'Not watched yet' %></span>
+                  <span class="watchlist-card-action">Watch →</span>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+        <p id="watchlistFilteredEmpty" class="watchlist-empty hidden">No anime has this status.</p>
+      </section>
+    <% } else { %>
+      <section class="watchlist-empty-state">
+        <h2>Your watchlist is empty</h2>
+        <p>Add anime using the Watchlist button on any anime card.</p>
+        <a href="/" class="watchlist-browse-link">Browse Anime <span aria-hidden="true">→</span></a>
+      </section>
+    <% } %>
+  </main>
+  <%- include('partials/script'); %>
+</body>
+</html>

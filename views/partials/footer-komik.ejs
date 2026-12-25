@@ -1,0 +1,17 @@
+<footer class="flex items-center w-full rounded-t shadow-sm justify-center p-4 bg-white dark:bg-neutral-900 transition-all duration-200 mt-12 border-t border-black/10 dark:border-white/10">
+  <span class="text-center text-xs font-semibold">© <script>document.write(new Date().getFullYear());</script> <a class="hover:underline transition-all duration-200" href="/komik">Sourcream</a>. All rights reserved.</span>
+</footer>
+
+<div id="searchModal" class="z-50 hidden fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs transition-opacity duration-300 p-6">
+    <div id="searchModalContent" class="bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 p-6 rounded-2xl shadow-xl w-full md:max-w-md transform scale-75 opacity-0 transition-all duration-300">
+        		<form action="/komik/pencarian">
+			<h2 class="text-lg font-black uppercase mb-4">Search Comics</h2>
+			<input name="q" type="text" placeholder="Enter comic title..." class="bg-white dark:bg-black w-full p-3 border-2 border-black dark:border-white/20 rounded-xl focus:outline-none text-sm font-semibold">
+			<div class="mt-4 flex gap-2 justify-end">
+				<button type="button" id="closeSearchModal" class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white rounded-xl font-bold text-xs hover:bg-neutral-300">Close</button>
+				<button type="submit" class="px-5 py-2 bg-[#FACC15] text-black border border-black rounded-xl font-black text-xs hover:bg-black hover:text-[#FACC15] transition-all">Search</button>
+			</div>
+		</form>
+    </div>
+</div>
+

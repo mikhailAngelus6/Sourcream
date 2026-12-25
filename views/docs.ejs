@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title><%= site_title %></title>
+	<meta name="description" content="<%= site_desc %>">
+	<meta name="keywords" content="<%= site_keyword %>">
+	<meta property="og:title" content="<%= site_title %>">
+	<meta property="og:description" content="<%= site_desc %>">
+	<meta property="og:url" content="https://<%= site_url %>/docs">
+	<meta property="og:image" content="https://<%= site_url %>/assets/images/og.png">
+	<%- include('partials/head'); %>
+</head>
+<body>
+	<%- include('partials/header'); %>
+	<main class="docs-page">
+		<section class="docs-intro" aria-labelledby="docs-title">
+			<div>
+				<p class="docs-eyebrow">Sourcream developer reference</p>
+				<h1 id="docs-title">API Documentation</h1>
+				<p class="docs-description">Endpoint reference and safe server-side integration examples.</p>
+			</div>
+			<span class="docs-version">API v1</span>
+		</section>
+
+		<details class="docs-mobile-nav">
+			<summary>On this page</summary>
+			<nav aria-label="Documentation sections">
+				<a href="#Overview">Overview</a>
+				<a href="#Authentication">Authentication</a>
+				<a href="#Anime-API">Anime API</a>
+				<a href="#Anime-Endpoints">Anime endpoints</a>
+				<a href="#English-Anime-API">English anime API</a>
+			</nav>
+		</details>
+
+		<div class="docs-layout">
+			<aside class="docs-sidebar">
+				<p>Contents</p>
+				<nav aria-label="Documentation sections">
+					<a href="#Overview">Overview</a>
+					<a href="#Authentication">Authentication</a>
+					<a href="#Anime-API">Anime API</a>
+					<a href="#Anime-Endpoints">Anime endpoints</a>
+					<a href="#English-Anime-API">English anime API</a>
+				</nav>
+			</aside>
+			<article class="docs-content">
+				<div class="docs-privacy-note" role="note">
+					<strong>Keep API credentials private</strong>
+					<p>Store your API key in a server environment variable. Never paste it into a public page, repository, browser-side script, or publicly distributed app.</p>
+				</div>
+				<div class="docs-markdown"><%- docs %></div>
+			</article>
+		</div>
+	</main>
+	<%- include('partials/footer'); %>
+	<%- include('partials/script'); %>
+</body>
+</html>

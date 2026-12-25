@@ -1,0 +1,2189 @@
+/* ============================================================
+   SOURCREAM — Kryoto-inspired theme
+   One coherent system: monochrome · Teletext
+   crisp 1px geometry · restrained pixel detail · smooth motion
+   ============================================================ */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Teletext";
+  src: url("/assets/fonts/teletext-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+/* ---------- Tokens ---------- */
+:root {
+  --k-bg: #f9f9f9;
+  --k-fg: #171717;
+  --k-muted: #737373;
+  --k-card: #ffffff;
+  --k-border: #c9c9d1;
+  --k-success: #15803d;
+  --k-font: "Teletext", sans-serif;
+  --k-display: var(--k-font);
+  --k-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.dark {
+  --k-bg: #0e0e11;
+  --k-fg: #f4f4f5;
+  --k-muted: #9ca3af;
+  --k-card: #16161a;
+  --k-border: rgba(255, 255, 255, 0.2);
+  --k-success: #a855f7;
+  --k-accent: #ffffff;
+  --k-accent-fg: #ffffff;
+}
+:root {
+  --k-accent: #171717;
+  --k-accent-fg: #ffffff;
+}
+
+/* Keep header actions aligned as a compact, consistent icon set. */
+.header-action-icon {
+  box-sizing: border-box !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  flex: 0 0 2.5rem;
+  padding: 0 !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.7rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+}
+.header-action-icon:hover {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 24%, var(--k-card)) !important;
+}
+.header-action-icon.header-action-logout {
+  border-color: var(--k-accent) !important;
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.header-action-icon.header-action-logout:hover {
+  background: color-mix(in srgb, var(--k-accent) 82%, white) !important;
+}
+
+/* ---------- Base surface ---------- */
+html { color-scheme: light; }
+html.cover-censor-enabled .censorable-cover {
+  filter: blur(16px) brightness(0.72) !important;
+  transform: scale(1.08);
+}
+.cover-censor-toggle[aria-pressed="true"] {
+  border-color: var(--k-accent) !important;
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.cover-censor-toggle svg { width: 1.15rem; height: 1.15rem; }
+.cover-censor-toggle .censor-eye-open { display: none; }
+.cover-censor-toggle .censor-eye-off { display: block; }
+.cover-censor-toggle[aria-pressed="true"] .censor-eye-open { display: block; }
+.cover-censor-toggle[aria-pressed="true"] .censor-eye-off { display: none; }
+html.dark { color-scheme: dark; }
+body, html {
+  background: var(--k-bg) !important;
+  color: var(--k-fg) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+header > div,
+main {
+  width: 100% !important;
+  max-width: 72rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+  box-sizing: border-box !important;
+}
+main {
+  overflow-x: hidden !important;
+}
+.slider-btn-prev {
+  left: 0.5rem !important;
+  transform: translateY(-50%) !important;
+}
+.slider-btn-next {
+  right: 0.5rem !important;
+  transform: translateY(-50%) !important;
+}
+.slider-btn-prev,
+.slider-btn-next {
+  z-index: 60 !important;
+  top: 50% !important;
+  width: 2.75rem !important;
+  height: 5.25rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0.4rem !important;
+  background: rgba(12, 12, 15, 0.92) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96) !important;
+  transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease !important;
+  backdrop-filter: none !important;
+}
+.slider-btn-prev:hover,
+.slider-btn-next:hover {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+  transform: translateY(-50%) scale(1) !important;
+}
+.group\/slider:hover .slider-btn-prev,
+.group\/slider:hover .slider-btn-next { opacity: 1; }
+.slider-btn-prev svg,
+.slider-btn-next svg { width: 1.4rem !important; height: 1.4rem !important; }
+.slider-controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  margin-right: 0.45rem;
+}
+.slider-controls + a {
+  min-height: 2.35rem !important;
+  box-sizing: border-box;
+  align-items: center !important;
+}
+.slider-controls .slider-btn-prev,
+.slider-controls .slider-btn-next {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.625rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, transform 100ms ease !important;
+}
+.slider-controls .slider-btn-prev:hover,
+.slider-controls .slider-btn-next:hover {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+  transform: none !important;
+}
+.slider-controls .slider-btn-prev:active,
+.slider-controls .slider-btn-next:active { transform: scale(0.96) !important; }
+.slider-controls .slider-btn-prev svg,
+.slider-controls .slider-btn-next svg { width: 1.1rem !important; height: 1.1rem !important; }
+.slider-controls .slider-btn-prev[style*="visibility: hidden"],
+.slider-controls .slider-btn-next[style*="visibility: hidden"] { pointer-events: none; }
+@media (hover: none), (pointer: coarse) {
+  .slider-btn-prev,
+  .slider-btn-next { opacity: 0.9; }
+}
+body {
+  font-family: var(--k-font) !important;
+  word-spacing: -0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+@keyframes k-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--k-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+main h2 {
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+main h2::before,
+main h2::after {
+  content: none !important;
+  display: none !important;
+}
+main > section > div:first-child > div:first-child::before,
+main > section > div:first-child > div:first-child::after,
+main > section > div:first-child > div:first-child > span {
+  content: none !important;
+  display: none !important;
+}
+::selection { background: var(--k-fg); color: var(--k-bg); }
+
+/* ---------- Header ---------- */
+header {
+  border-bottom: 1px solid var(--k-border) !important;
+  background: var(--k-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+header nav a {
+  color: var(--k-muted);
+  transition: color 180ms ease !important;
+}
+header nav a:hover,
+header nav a[aria-current="page"] { color: var(--k-fg); font-weight: 800; }
+header a img { transition: transform 280ms var(--k-ease); }
+header a:hover img { transform: translateY(-2px) scale(1.02); }
+
+/* ---------- Buttons & controls (rectangular Kryo style + white accent) ---------- */
+button, input[type="submit"], input[type="button"], a.rounded-full {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.5rem !important;
+  background: color-mix(in oklab, var(--k-card) 85%, transparent) !important;
+  color: var(--k-fg) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms var(--k-ease), color 180ms var(--k-ease),
+              border-color 180ms var(--k-ease), transform 140ms var(--k-ease) !important;
+}
+button:hover, a.rounded-full:hover {
+	background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+	color: var(--k-fg) !important;
+  border-color: var(--k-accent) !important;
+}
+button:active, a.rounded-full:active { transform: scale(0.96) !important; }
+/* primary white accent buttons */
+form button[type="submit"],
+.kryo-btn-accent {
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+  border-color: var(--k-accent) !important;
+  font-weight: 700 !important;
+}
+form button[type="submit"]:hover,
+.kryo-btn-accent:hover {
+	background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+	color: var(--k-fg) !important;
+	border-color: var(--k-accent) !important;
+}
+
+/* ---------- Header search as top-center overlay with dark backdrop ---------- */
+.header-search-backdrop {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 70 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: rgba(0, 0, 0, 0.68) !important;
+  cursor: default !important;
+}
+.header-search-backdrop.is-open { display: block !important; }
+.header-search-backdrop:hover,
+.header-search-backdrop:focus,
+.header-search-backdrop:active {
+  background: rgba(0, 0, 0, 0.68) !important;
+  border: 0 !important;
+  color: transparent !important;
+  transform: none !important;
+}
+#headerSearchForm {
+  position: fixed !important;
+  top: 4.5rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(-8px) !important;
+  width: min(92vw, 34rem) !important;
+  max-width: 34rem !important;
+  z-index: 80 !important;
+  margin: 0 !important;
+  transition: opacity 180ms ease, transform 180ms var(--k-ease) !important;
+}
+#headerSearchForm[aria-hidden="false"] {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+  pointer-events: auto !important;
+}
+#headerSearchForm[aria-hidden="true"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#headerSearchForm > div {
+  width: 100% !important;
+}
+#headerSearchInput {
+  border-radius: 0.75rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+  font-size: 0.9rem !important;
+  border-color: var(--k-accent) !important;
+  position: relative !important;
+  z-index: 81 !important;
+  background: var(--k-card) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38) !important;
+}
+#headerSearchSuggestions {
+  z-index: 90 !important;
+  max-height: min(60vh, 24rem) !important;
+  overflow-y: auto !important;
+  background: var(--k-card) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42) !important;
+}
+/* keep Sign in button on one line */
+header a[href="/login"] {
+  white-space: nowrap !important;
+}
+
+/* ---------- Alphabet index buttons: clean white hover ---------- */
+.alphabet-letter {
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}
+.alphabet-letter:hover,
+.alphabet-letter:focus-visible {
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+  border-color: var(--k-accent) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Consistent centered load-more action for all paginated result lists. */
+.show-more-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  padding: 1.25rem 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.show-more-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.65rem !important;
+  min-width: 9rem !important;
+  padding: 0.65rem 1.1rem !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.625rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease !important;
+}
+.show-more-button:hover {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+}
+.show-more-button[aria-disabled="true"] { opacity: 0.7 !important; cursor: wait !important; }
+
+/* ---------- Floating bottom dock (rectangular Kryo style) ---------- */
+body { padding-bottom: 1.5rem !important; }
+.kryo-dock {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--k-border);
+  background: var(--k-card);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 1.5rem);
+  overflow-x: auto;
+}
+.kryo-dock a,
+.kryo-dock button {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--k-fg) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.45rem 0.85rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.kryo-dock a:hover,
+.kryo-dock button:hover {
+  background: color-mix(in oklab, var(--k-fg) 8%, transparent) !important;
+  border-color: transparent !important;
+}
+.kryo-dock a.is-active {
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.kryo-dock .kryo-dock-cta {
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+  font-weight: 700 !important;
+  padding: 0.45rem 1rem !important;
+}
+.kryo-dock .kryo-dock-cta:hover {
+  background: color-mix(in oklab, var(--k-accent) 88%, white) !important;
+  color: var(--k-accent-fg) !important;
+}
+.kryo-dock-ver {
+  font-size: 0.65rem;
+  color: var(--k-muted);
+  padding: 0 0.5rem;
+  border-left: 1px solid var(--k-border);
+  margin-left: 0.15rem;
+  white-space: nowrap;
+}
+
+/* ---------- Low contrast starfield across every page ---------- */
+body {
+  background-color: var(--k-bg) !important;
+  background-image:
+    radial-gradient(1px 1px at 18px 24px, color-mix(in srgb, var(--k-fg) 30%, transparent) 98%, transparent),
+    radial-gradient(1px 1px at 96px 71px, color-mix(in srgb, var(--k-accent) 38%, transparent) 98%, transparent),
+    radial-gradient(1.25px 1.25px at 151px 133px, color-mix(in srgb, var(--k-fg) 22%, transparent) 98%, transparent) !important;
+  background-size: 190px 190px, 260px 260px, 320px 320px !important;
+  background-attachment: fixed !important;
+  animation: star-drift 90s linear infinite;
+}
+@keyframes star-drift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 38px 57px, -52px 26px, 64px -32px; }
+}
+
+/* Crisp pixel notch strip along top of cards */
+.neo-card .aspect-\[3\/4\]::after {
+  background-image:
+    linear-gradient(90deg, rgba(134, 239, 172, 0.45) 0 4px, transparent 4px 8px, rgba(255,255,255,0.28) 8px 12px, transparent 12px 16px);
+}
+
+input, textarea, select {
+  font-family: var(--k-font) !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.5rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--k-fg) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--k-fg) 8%, transparent) !important;
+}
+:focus-visible {
+  outline: 1px solid var(--k-fg) !important;
+  outline-offset: 3px;
+}
+
+/* ---------- Cards: one coherent treatment ---------- */
+.neo-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06) !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+html.dark .neo-card {
+  border-color: var(--k-border) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+}
+.neo-card:hover {
+  transform: none !important;
+  border-color: var(--k-fg) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06) !important;
+}
+html.dark .neo-card:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important; }
+
+/* top hairline draws in on hover */
+.neo-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--k-fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 140ms ease;
+  z-index: 2;
+}
+.neo-card:hover::before { transform: scaleX(1); }
+
+/* collectible index number */
+.neo-card[data-index]::after {
+  content: attr(data-index);
+  position: absolute;
+  top: 0.5rem; right: 0.6rem;
+  z-index: 3;
+  font-family: var(--k-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.neo-card:hover[data-index]::after { opacity: 0.85; }
+.neo-card[data-index]::after { display: none !important; content: none !important; visibility: hidden !important; }
+
+/* Episode cards use a clear white hover without card movement or shine. */
+body .ep-card,
+body .ep-card:hover {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+body .ep-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: var(--k-accent) !important;
+  border-color: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+body .ep-card:hover h3 { color: var(--k-accent-fg) !important; }
+body .ep-card:hover > div:last-child {
+  background: color-mix(in oklab, var(--k-accent-fg) 14%, var(--k-accent)) !important;
+  border-color: color-mix(in oklab, var(--k-accent-fg) 24%, var(--k-accent)) !important;
+  color: var(--k-accent-fg) !important;
+}
+
+/* poster corner badges: crisp readable white accent (no per-card backdrop-filter for smooth 60fps scroll) */
+.neo-card .aspect-\[3\/4\] > div[class*="top-2"] {
+  background: color-mix(in oklab, var(--k-accent) 92%, black) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 0.375rem !important;
+}
+.neo-card .aspect-\[3\/4\] > div[class*="top-2"] * {
+  color: #ffffff !important;
+}
+
+/* poster frame */
+.neo-card {
+  contain: layout style paint;
+}
+.neo-card .aspect-\[3\/4\] { position: relative; isolation: isolate; }
+.neo-card img {
+  transition: transform 180ms ease-out !important;
+}
+.neo-card:hover img { transform: scale(1.03) !important; }
+
+/* disable heavy travelling sheen, CRT scan & infinite ring animation for silky 60fps hover */
+.neo-card .aspect-\[3\/4\]::before,
+.neo-card .aspect-\[3\/4\]::after {
+  display: none !important;
+}
+
+/* play button: crisp static ring on hover (no infinite box-shadow animation) */
+.neo-card .rounded-full.bg-\[\#FACC15\] {
+  background: var(--k-fg) !important;
+  color: var(--k-bg) !important;
+  border-color: var(--k-fg) !important;
+  animation: none !important;
+}
+.card-play-indicator {
+  border: 1px solid rgba(235,240,242,.3) !important;
+  background: rgba(19,21,23,.84) !important;
+  color: rgba(248,249,250,.96) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3) !important;
+}
+.neo-card:hover .card-play-indicator {
+  border-color: rgba(235,240,242,.44) !important;
+  background: rgba(29,32,34,.94) !important;
+}
+
+/* Watchlist status controls on anime cards. */
+.card-watchlist-host {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+.card-watchlist-host:hover,
+.card-watchlist-host:focus-within,
+.card-watchlist-host.watchlist-menu-open { z-index: 40; }
+.card-watchlist-host > .neo-card { height: 100%; }
+.card-watchlist-controls {
+  position: absolute;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+.card-watchlist-toggle {
+  display: inline-flex !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  min-width: 2.75rem !important;
+  min-height: 2.75rem !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0 !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.625rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase;
+  font-weight: 700 !important;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 140ms ease, transform 140ms ease, background-color 140ms ease, border-color 140ms ease !important;
+}
+.card-watchlist-toggle svg { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
+.watchlist-icon-button {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  min-width: 2.75rem !important;
+  min-height: 2.75rem !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+.watchlist-icon-button svg { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
+.watchlist-text-button { justify-content: space-between !important; }
+.watchlist-text-button svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+.watchlist-toggle-chevron { font-size: 0.9rem; line-height: 1; }
+.card-watchlist-host:hover .card-watchlist-toggle,
+.card-watchlist-host.watchlist-menu-open .card-watchlist-toggle,
+.card-watchlist-toggle:focus-visible { opacity: 1; transform: translateY(0); }
+.card-watchlist-toggle:hover {
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  border-color: var(--k-accent) !important;
+  color: var(--k-fg) !important;
+}
+.card-watchlist-menu {
+  position: fixed;
+  z-index: 1000;
+  display: none;
+  width: max-content;
+  min-width: 10.5rem;
+  max-width: min(15rem, calc(100vw - 1rem));
+  overflow: auto;
+  padding: 0.3rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.625rem;
+  background: var(--k-card);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+.card-watchlist-menu.is-open { display: grid; }
+.card-watchlist-option {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.75rem !important;
+  border: 0 !important;
+  border-radius: 0.4rem !important;
+  background: transparent !important;
+  color: var(--k-fg) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+.card-watchlist-option:hover,
+.card-watchlist-option:focus-visible {
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+}
+.anime-detail-hero { z-index: 30; }
+.detail-watchlist-anchor { z-index: 40; isolation: isolate; }
+.detail-watchlist-menu {
+  max-height: min(19rem, calc(100vh - 2rem));
+  overflow-y: auto;
+  padding: 0.3rem !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.625rem !important;
+  background: var(--k-card) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24) !important;
+  text-align: left;
+}
+.detail-watchlist-menu .watchlist-status-option {
+  display: block;
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.75rem !important;
+  border: 0 !important;
+  border-radius: 0.4rem !important;
+  background: transparent !important;
+  color: var(--k-fg) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+.detail-watchlist-menu .watchlist-status-option:hover,
+.detail-watchlist-menu .watchlist-status-option:focus-visible {
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .card-watchlist-toggle,
+  .card-watchlist-host:hover .card-watchlist-toggle,
+  .card-watchlist-toggle:focus-visible {
+    opacity: 0 !important;
+    transform: translateY(-3px) !important;
+    pointer-events: none !important;
+  }
+  .card-watchlist-host.touch-controls-visible .card-watchlist-toggle,
+  .card-watchlist-host.watchlist-menu-open .card-watchlist-toggle {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+  }
+  .card-watchlist-host.touch-controls-visible .neo-card .aspect-\[3\/4\] > [class~="inset-0"] {
+    opacity: 1 !important;
+  }
+  .card-watchlist-host.touch-controls-visible .neo-card .aspect-\[3\/4\] > [class~="inset-0"] > div {
+    transform: scale(1) !important;
+  }
+}
+
+/* title & meta micro-interactions */
+.neo-card h3 {
+  font-family: var(--k-display) !important;
+  transition: color 180ms ease, transform 240ms var(--k-ease) !important;
+}
+.neo-card:hover h3 { transform: translateX(2px); }
+.neo-card [class*="border-t"] span:last-child { transition: transform 240ms var(--k-ease) !important; }
+.neo-card:hover [class*="border-t"] span:last-child { transform: translateX(4px); }
+
+/* pixel corner brackets on posters */
+.neo-card .aspect-\[3\/4\] {
+  background-image:
+    linear-gradient(to right, var(--k-bg) 2px, transparent 2px),
+    linear-gradient(to left, var(--k-bg) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--k-bg) 2px, transparent 2px),
+    linear-gradient(to top, var(--k-bg) 2px, transparent 2px);
+  background-position: 0 0, 100% 0, 0 0, 0 100%;
+  background-size: 14px 2px, 14px 2px, 2px 14px, 2px 14px;
+  background-repeat: no-repeat;
+}
+
+/* Avoid entrance animations on large grids; cards appear immediately after navigation. */
+.grid > .neo-card { animation: none !important; }
+@keyframes k-card-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Ambient texture ---------- */
+main section {
+  contain: layout style;
+}
+.kryo-aura {
+  display: none !important;
+}
+
+/* Remove the legacy glossy sweep and hairline hover from cards site-wide. */
+.neo-card::before,
+.neo-card:hover::before,
+.neo-card:not(.ep-card) > div:first-child::after,
+.neo-card:not(.ep-card):hover > div:first-child::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Episode watch page: keep the player, metadata and episode picker in the
+   same restrained Kryo surface system used across the rest of the site. */
+.episode-watch-page main article > .neo-card:first-child {
+  border-radius: 0.75rem !important;
+}
+.episode-player-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #09090c !important;
+}
+.episode-player-frame,
+.episode-player-frame iframe {
+  cursor: auto !important;
+}
+.episode-player-frame iframe {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.episode-player-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--k-border);
+  background: var(--k-card);
+}
+.episode-player-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--k-fg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.episode-player-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--k-accent);
+}
+.episode-audio-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.episode-audio-switch .variant-option {
+  min-width: 2.15rem;
+  padding: 0.32rem 0.5rem !important;
+  border: 0 !important;
+  border-radius: 0.35rem !important;
+  background: transparent !important;
+  color: #b7b7c0 !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+.episode-audio-switch .variant-option.is-active {
+  background: var(--k-accent) !important;
+  color: #fff !important;
+}
+.episode-watch-page main article > .neo-card:first-child:hover {
+  transform: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4) !important;
+}
+.episode-watch-page .neo-card,
+.episode-watch-page .neo-card:hover {
+  transform: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4) !important;
+}
+.episode-watch-page .neo-card::before,
+.episode-watch-page .neo-card:hover::before,
+.episode-watch-page .neo-card::after,
+.episode-watch-page .neo-card:hover::after { display: none !important; }
+.episode-watch-page main article > .neo-card:first-child > div:first-child::after {
+  display: none !important;
+}
+.episode-watch-page #episode-section .ep-card.is-current:not(:hover) {
+  background: color-mix(in oklab, var(--k-accent) 12%, var(--k-card)) !important;
+  border-color: var(--k-accent) !important;
+  color: var(--k-fg) !important;
+}
+.episode-watch-page #episode-section .ep-card h3 { color: inherit !important; }
+.episode-watch-page #episode-section .ep-card span { font-family: var(--k-font) !important; }
+.episode-watch-page #variantSwitcher {
+  background: var(--k-card) !important;
+  border-top: 1px solid var(--k-border) !important;
+  color: var(--k-muted) !important;
+}
+.episode-watch-page #variantSwitcher button {
+  min-width: 3.25rem;
+  padding: .4rem .85rem !important;
+  border-color: var(--k-border) !important;
+  background: transparent !important;
+  color: var(--k-fg) !important;
+}
+.episode-watch-page #variantSwitcher button:hover {
+  background: color-mix(in oklab, var(--k-accent) 14%, var(--k-card)) !important;
+  border-color: var(--k-accent) !important;
+  color: var(--k-fg) !important;
+}
+.episode-watch-page #variantSwitcher button.bg-\[\#FACC15\] {
+  background: var(--k-accent) !important;
+  border-color: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.episode-watch-page #synopsis-box { color: var(--k-muted) !important; }
+
+/* Use one font with a readable, consistent type scale across the site. */
+body, body * { font-family: var(--k-font) !important; }
+body {
+  font-size: 1rem;
+  line-height: 1.55;
+  font-synthesis: weight;
+}
+body h1 { font-size: clamp(1.75rem, 3vw, 2.5rem) !important; line-height: 1.25 !important; }
+body h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem) !important; line-height: 1.3 !important; }
+body h3 { font-size: 1.125rem !important; line-height: 1.4 !important; }
+body h4 { font-size: 1rem !important; line-height: 1.4 !important; }
+body [class*="text-[9px]"],
+body [class*="text-[10px]"] { font-size: 0.75rem !important; }
+body [class*="text-[11px]"] { font-size: 0.8125rem !important; }
+
+@keyframes k-aura {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--k-ease), transform 520ms var(--k-ease);
+}
+.reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+
+
+/* ---------- Footer, modal, toast, scrollbar ---------- */
+footer {
+  border-top: 1px solid var(--k-border) !important;
+  color: var(--k-muted);
+}
+#searchModal { transition: opacity 220ms ease !important; }
+#searchModalContent {
+  transition: transform 300ms var(--k-ease), opacity 220ms ease !important;
+}
+#searchModal:not(.hidden) #searchModalContent { transform: scale(1) !important; opacity: 1 !important; }
+body .app-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: min(90vw, 24rem);
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.7rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+body .app-toast::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--k-accent);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--k-accent) 18%, transparent);
+}
+body .app-toast.is-visible { animation: k-toast 300ms var(--k-ease) both; }
+@keyframes k-toast {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--k-bg) !important; border: none !important; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--k-fg) 60%, transparent) !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+html { scrollbar-color: color-mix(in oklab, var(--k-fg) 60%, transparent) var(--k-bg); }
+[class*="rounded-3xl"] { border-radius: 0.75rem !important; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body, main, header, footer, .grid > .neo-card, .kryo-aura,
+  main section > div:first-child::after, .app-toast.is-visible { animation: none !important; }
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+  .neo-card, .neo-card img, .neo-card::before, .neo-card::after,
+  .neo-card .aspect-\[3\/4\]::before, .neo-card .aspect-\[3\/4\]::after,
+  .neo-card .rounded-full.bg-\[\#FACC15\] { transition: none !important; animation: none !important; }
+  .neo-card img { filter: none; }
+  body { animation: none !important; }
+}
+
+
+/* Watchlist follows the plain page header and poster grid used by browse pages. */
+.watchlist-count {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.5rem;
+  background: var(--k-card);
+  color: var(--k-muted);
+  font-size: 0.75rem;
+}
+.watchlist-filter-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--k-border);
+}
+.watchlist-filter-label h2 { margin: 0; font-size: 0.8rem !important; font-weight: 700 !important; text-transform: uppercase; }
+.watchlist-filter-label p { margin: 0.2rem 0 0; color: var(--k-muted); font-size: 0.75rem; }
+.watchlist-filter-options { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.watchlist-filter {
+  display: inline-flex !important;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.5rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}
+.watchlist-filter:hover,
+.watchlist-filter.is-active {
+  border-color: var(--k-accent) !important;
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.watchlist-anime-card { min-width: 0; color: var(--k-fg) !important; text-decoration: none; }
+.watchlist-anime-card h3 {
+  display: -webkit-box;
+  min-height: 2.6em;
+  overflow: hidden;
+  margin: 0;
+  color: var(--k-fg);
+  font-size: 0.95rem !important;
+  line-height: 1.35 !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.watchlist-card-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 0.75rem; padding: 0.75rem; }
+.watchlist-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--k-border);
+  color: var(--k-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.watchlist-card-meta > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.watchlist-card-action { flex: 0 0 auto; color: var(--k-fg); }
+.watchlist-play-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: var(--k-accent);
+  color: white;
+}
+.watchlist-play-mark svg { width: 1.15rem; height: 1.15rem; margin-left: 0.1rem; }
+.watchlist-empty,
+.watchlist-empty-state {
+  width: 100%;
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.75rem;
+  background: var(--k-card);
+  color: var(--k-muted);
+  text-align: center;
+}
+.watchlist-empty-state h2 { margin: 0; color: var(--k-fg); font-size: 1.1rem !important; }
+.watchlist-empty-state p { margin: 0; font-size: 0.85rem; }
+.watchlist-browse-link { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.55rem; padding: 0.5rem 0.75rem; border: 1px solid var(--k-border); border-radius: 0.5rem; background: var(--k-bg); color: var(--k-fg); font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+.watchlist-browse-link:hover { border-color: var(--k-accent); background: var(--k-accent); color: var(--k-accent-fg); }
+@media (min-width: 640px) { .watchlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
+@media (min-width: 768px) { .watchlist-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .watchlist-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+ .watchlist-empty.hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .watchlist-filter { transition: none !important; } }
+.card-watchlist-host.hidden { display: none !important; }
+
+
+.episode-progress-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.75rem;
+  background: var(--k-card);
+}
+.episode-progress-panel p { margin: 0; color: var(--k-muted); font-size: 0.8rem; font-weight: 700; }
+.episode-progress-button {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.75rem !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: 0.55rem !important;
+  background: var(--k-bg) !important;
+  color: var(--k-fg) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+}
+.episode-progress-button:not(:disabled):hover {
+  border-color: var(--k-accent) !important;
+  background: var(--k-accent) !important;
+  color: var(--k-accent-fg) !important;
+}
+.episode-progress-button.is-complete,
+.episode-progress-button:disabled {
+  cursor: default;
+  border-color: var(--k-border) !important;
+  background: color-mix(in srgb, var(--k-accent) 16%, var(--k-card)) !important;
+  color: var(--k-accent) !important;
+  opacity: 1;
+}
+
+/* Responsive layout tuning for compact phones, standard phones, and tablets. */
+@media (max-width: 639px) {
+  header > div,
+  main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  header > div { gap: 0.4rem !important; }
+  header > div > div:last-child { gap: 0.22rem !important; }
+  header > div > a:first-child img { height: 1.75rem !important; }
+  #openSearchModal {
+    width: 2rem !important;
+    height: 2rem !important;
+    flex: 0 0 2rem;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  #openSearchModal svg { width: 1rem !important; height: 1rem !important; }
+  header #cover-censor-toggle,
+  header #theme-toggle,
+  header a[aria-label="Open watchlist"] {
+    width: 2rem !important;
+    height: 2rem !important;
+    flex: 0 0 2rem;
+  }
+  header form[action="/logout"] button,
+  header a[href="/login"] {
+    width: 2rem !important;
+    height: 2rem !important;
+    flex: 0 0 2rem;
+    min-height: 2rem !important;
+    padding-left: 0.45rem !important;
+    padding-right: 0.45rem !important;
+    font-size: 0.65rem !important;
+  }
+  main { padding-top: 1rem !important; padding-bottom: 1.25rem !important; }
+  main.flex-col { gap: 1.25rem !important; }
+  main > section { min-width: 0; }
+  body h1 { font-size: clamp(1.5rem, 6.2vw, 2rem) !important; line-height: 1.2 !important; }
+  body h2 { font-size: clamp(1.2rem, 5vw, 1.5rem) !important; line-height: 1.25 !important; }
+  body h3 { font-size: 1rem !important; line-height: 1.35 !important; }
+  .watchlist-filter-section { align-items: flex-start; }
+  .watchlist-filter-options { gap: 0.35rem; }
+  .watchlist-filter { min-height: 2.35rem; padding: 0.4rem 0.55rem !important; font-size: 0.7rem !important; }
+  .watchlist-grid { gap: 0.7rem; }
+  .watchlist-card-body { padding: 0.65rem; }
+  .watchlist-card-meta { font-size: 0.68rem; }
+  .episode-player-toolbar { padding: 0.5rem 0.6rem; }
+  .episode-player-label { font-size: 0.75rem; }
+  .episode-watch-page main article { gap: 1rem !important; }
+  .episode-progress-panel { align-items: flex-start; flex-direction: column; gap: 0.55rem; }
+  .episode-progress-button { width: 100%; min-height: 2.6rem; }
+  .app-toast { right: 0.75rem !important; bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important; }
+  body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)) !important; }
+  .neo-card [class~="top-2"][class~="left-2"] {
+    max-width: calc(100% - 0.65rem) !important;
+    padding: 0.22rem 0.38rem !important;
+    gap: 0.22rem !important;
+    font-size: clamp(0.58rem, 2.25vw, 0.68rem) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .neo-card [class~="top-2"][class~="left-2"] > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .neo-card .aspect-\[3\/4\] > [class~="top-2"][class~="left-2"],
+  .neo-card .aspect-\[3\/4\] > [class~="top-2"][class~="right-2"] {
+    top: 0.4rem !important;
+    width: max-content !important;
+    max-width: calc(100% - 0.8rem) !important;
+    padding: 0.18rem 0.34rem !important;
+    gap: 0.2rem !important;
+    font-size: clamp(0.54rem, 2vw, 0.64rem) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .neo-card .aspect-\[3\/4\] > [class~="top-2"][class~="left-2"] { left: 0.4rem !important; }
+  .neo-card .aspect-\[3\/4\] > [class~="top-2"][class~="right-2"] { right: 0.4rem !important; }
+  .neo-card .aspect-\[3\/4\]:has(> [class~="top-2"][class~="right-2"]) > [class~="top-2"][class~="left-2"] {
+    max-width: 38% !important;
+  }
+  .neo-card .aspect-\[3\/4\] > [class~="top-2"][class~="left-2"] > span:last-child {
+    min-width: 0;
+    white-space: nowrap !important;
+  }
+  .kryo-dock {
+    max-width: calc(100vw - 1rem);
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .kryo-dock::-webkit-scrollbar { display: none; }
+  .kryo-dock a,
+  .kryo-dock button {
+    flex: 0 0 auto;
+    padding: 0.38rem 0.55rem !important;
+    font-size: 0.68rem !important;
+  }
+  header .header-action-icon {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    max-width: 2rem !important;
+    height: 2rem !important;
+    min-height: 2rem !important;
+    max-height: 2rem !important;
+    flex: 0 0 2rem !important;
+  }
+  .card-watchlist-toggle {
+    min-width: 0 !important;
+    max-width: calc(100% - 0.75rem) !important;
+    padding: 0.55rem 0.75rem !important;
+    gap: 0.4rem;
+  }
+  .card-watchlist-controls { left: calc(50% + 0.5rem); }
+}
+
+@media (max-width: 379px) {
+  header > div,
+  main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  header > div { gap: 0.35rem !important; }
+  header > div > div:last-child { gap: 0.18rem !important; }
+  header > div > a:first-child img { height: 1.55rem !important; }
+  #openSearchModal,
+  header #cover-censor-toggle,
+  header #theme-toggle,
+  header a[aria-label="Open watchlist"] {
+    width: 2rem !important;
+    height: 2rem !important;
+    flex-basis: 2rem;
+  }
+  main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  body { font-size: 0.9375rem; }
+  body h1 { font-size: 1.45rem !important; }
+  body h2 { font-size: 1.15rem !important; }
+  .slider-controls { gap: 0.2rem; margin-right: 0.25rem; }
+  .slider-controls .slider-btn-prev,
+  .slider-controls .slider-btn-next { width: 2rem !important; height: 2rem !important; }
+  .slider-controls + a { min-height: 2rem !important; padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; }
+  .show-more-button { min-width: 0 !important; padding: 0.55rem 0.7rem !important; font-size: 0.72rem !important; }
+  .anime-detail-hero { padding: 0.85rem !important; }
+  .anime-detail-hero > div > div:first-child { width: min(100%, 13rem) !important; }
+  .detail-watchlist-anchor { margin-top: 0.65rem !important; }
+  .episode-player-toolbar { gap: 0.4rem; }
+  .episode-audio-switch .variant-option { min-width: 1.9rem; padding: 0.32rem 0.4rem !important; }
+  header form[action="/logout"] button,
+  header a[href="/login"] { min-height: 2rem !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 0.58rem !important; }
+  header .header-action-icon {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    max-width: 2rem !important;
+    height: 2rem !important;
+    min-height: 2rem !important;
+    max-height: 2rem !important;
+    flex: 0 0 2rem !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  header > div,
+  main { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  main { padding-top: 1.25rem !important; padding-bottom: 1.5rem !important; }
+  main.flex-col { gap: 1.5rem !important; }
+  .watchlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .episode-player-toolbar { padding: 0.65rem 0.85rem; }
+  .episode-player-frame { aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  header nav { gap: 0 !important; font-size: 0.58rem !important; }
+  header nav a { padding-left: 0.35rem !important; padding-right: 0.35rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-track { scroll-behavior: auto !important; }
+}
+
+/* Documentation page: compact, private-by-default reference layout. */
+.docs-page {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-top: 1.25rem !important;
+  padding-bottom: 2rem !important;
+}
+.docs-intro,
+.docs-sidebar,
+.docs-content,
+.docs-mobile-nav {
+  border: 1px solid var(--k-border);
+  border-radius: 0.9rem;
+  background: var(--k-card);
+}
+.docs-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+.docs-eyebrow,
+.docs-sidebar > p {
+  margin: 0 0 0.45rem;
+  color: var(--k-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.docs-intro h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem) !important; }
+.docs-description { margin: 0.35rem 0 0; color: var(--k-muted); font-size: 0.9rem; }
+.docs-version {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.55rem;
+  color: var(--k-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.docs-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+.docs-sidebar { position: sticky; top: 5.5rem; padding: 1rem; }
+.docs-sidebar nav,
+.docs-mobile-nav nav { display: grid; gap: 0.25rem; }
+.docs-sidebar a,
+.docs-mobile-nav a {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--k-muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.docs-sidebar a:hover,
+.docs-mobile-nav a:hover {
+  border-color: color-mix(in srgb, var(--k-accent) 45%, var(--k-border));
+  background: color-mix(in srgb, var(--k-accent) 16%, var(--k-card));
+  color: var(--k-fg);
+}
+.docs-content { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); }
+.docs-privacy-note {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--k-accent) 50%, var(--k-border));
+  border-left: 3px solid var(--k-accent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--k-accent) 9%, var(--k-card));
+}
+.docs-privacy-note strong { font-size: 0.86rem; }
+.docs-privacy-note p { margin: 0.25rem 0 0; color: var(--k-muted); font-size: 0.78rem; line-height: 1.55; }
+.docs-markdown { min-width: 0; color: var(--k-fg); font-size: 0.88rem; line-height: 1.7; overflow-wrap: anywhere; }
+.docs-markdown h1,
+.docs-markdown h2,
+.docs-markdown h3 { margin: 1.5rem 0 0.65rem; color: var(--k-fg); }
+.docs-markdown h1 { padding-bottom: 0.6rem; border-bottom: 1px solid var(--k-border); font-size: 1.45rem !important; }
+.docs-markdown h2 { font-size: 1.12rem !important; }
+.docs-markdown h3 { font-size: 0.95rem !important; }
+.docs-markdown p,
+.docs-markdown ul { color: var(--k-muted); }
+.docs-markdown a { color: var(--k-accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.docs-markdown code {
+  padding: 0.12rem 0.32rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--k-fg) 5%, var(--k-card));
+  color: var(--k-fg);
+  font-size: 0.84em;
+}
+.docs-markdown pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--k-border);
+  border-radius: 0.65rem;
+  background: var(--k-bg);
+  line-height: 1.55;
+}
+.docs-markdown pre code { padding: 0; border: 0; background: transparent; }
+.docs-markdown table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
+.docs-markdown th,
+.docs-markdown td { min-width: 6rem; padding: 0.55rem 0.65rem; border: 1px solid var(--k-border); text-align: left; }
+.docs-markdown th { background: color-mix(in srgb, var(--k-accent) 12%, var(--k-card)); color: var(--k-fg); }
+.docs-mobile-nav { display: none; padding: 0.75rem 0.9rem; }
+.docs-mobile-nav summary { cursor: pointer; color: var(--k-fg); font-weight: 700; }
+.docs-mobile-nav nav { margin-top: 0.5rem; }
+.card-poster-badges {
+  position: absolute;
+  z-index: 4;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+.card-poster-badge {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(50% - 0.15rem);
+  overflow: hidden;
+  padding: 0.24rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.4rem;
+  background: var(--k-accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.card-poster-badge-release { background: var(--k-accent); }
+.card-poster-badge-episode { background: rgba(14, 14, 17, 0.92); color: #fff; }
+.card-poster-badges:has(> .card-poster-badge:only-child) > .card-poster-badge { max-width: 100%; }
+.card-release-date {
+  margin: 0.35rem 0 0;
+  color: var(--k-muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
+  .docs-sidebar { display: none; }
+  .docs-mobile-nav { display: block; }
+  .docs-content { padding: 1rem; }
+  .docs-markdown { font-size: 0.82rem; }
+  .docs-markdown th,
+  .docs-markdown td { min-width: 5.5rem; padding: 0.45rem; }
+}
+@media (max-width: 639px) {
+  .card-poster-badges { top: 0.42rem; left: 0.42rem; right: 0.42rem; gap: 0.25rem; }
+  .card-poster-badge { max-width: calc(50% - 0.12rem); padding: 0.2rem 0.32rem; font-size: clamp(0.55rem, 2.1vw, 0.65rem); }
+  .card-poster-badges:has(> .card-poster-badge:only-child) > .card-poster-badge { max-width: 100%; }
+  .card-release-date { font-size: 0.64rem; }
+}
+
+/* Dark glass surface: keep this final so it wins over component defaults. */
+html.dark body {
+  isolation: isolate;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html.dark body::before,
+html.dark body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html.dark body::before {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(42,45,54,.5), transparent 62%),
+    linear-gradient(145deg, #191b20, #111318 58%, #17191e);
+}
+html.dark body::after {
+  opacity: .58;
+  background-image:
+    radial-gradient(1.2px 1.2px at 22px 31px, rgba(245,248,255,.82) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 83px 112px, rgba(230,237,250,.72) 98%, transparent),
+    radial-gradient(2px 2px at 47px 76px, rgba(250,250,255,.8) 98%, transparent),
+    radial-gradient(2.4px 2.4px at 132px 194px, rgba(230,237,250,.58) 98%, transparent);
+  background-size: 155px 220px, 215px 290px, 265px 340px, 330px 410px;
+  animation: sourcream-snow 11s linear infinite;
+}
+@keyframes sourcream-snow {
+  0% { background-position: 0 -220px, 70px -290px, -45px -340px, 110px -410px; }
+  50% { background-position: 14px -110px, 52px -145px, -25px -170px, 84px -205px; }
+  100% { background-position: 0 0, 70px 0, -45px 0, 110px 0; }
+}
+html.dark[data-anime-season="spring"] body::after {
+  opacity: .56;
+  background-image:
+    radial-gradient(ellipse 5px 2.5px at 24px 34px, rgba(255,190,205,.8) 98%, transparent),
+    radial-gradient(ellipse 4px 2px at 92px 118px, rgba(255,215,222,.76) 98%, transparent),
+    radial-gradient(ellipse 5px 2.5px at 58px 81px, rgba(250,174,196,.72) 98%, transparent),
+    radial-gradient(ellipse 4px 2px at 142px 196px, rgba(255,222,228,.68) 98%, transparent);
+  background-size: 170px 230px, 225px 300px, 280px 350px, 345px 420px;
+  animation: sourcream-petals 14s linear infinite;
+}
+@keyframes sourcream-petals {
+  0% { background-position: 0 -230px, 70px -300px, -45px -350px, 110px -420px; }
+  50% { background-position: 34px -115px, 28px -150px, 5px -175px, 72px -210px; }
+  100% { background-position: 0 0, 70px 0, -45px 0, 110px 0; }
+}
+html.dark[data-anime-season="summer"] body::after {
+  opacity: .46;
+  background-image:
+    radial-gradient(circle at 24px 34px, rgba(255,236,160,.9) 0 1.2px, rgba(255,226,125,.28) 2px, transparent 6px),
+    radial-gradient(circle at 92px 118px, rgba(210,245,185,.85) 0 1px, rgba(210,245,185,.22) 2px, transparent 6px),
+    radial-gradient(circle at 58px 81px, rgba(255,236,160,.82) 0 1px, rgba(255,226,125,.2) 2px, transparent 5px),
+    radial-gradient(circle at 142px 196px, rgba(210,245,185,.78) 0 1px, rgba(210,245,185,.18) 2px, transparent 5px);
+  background-size: 170px 230px, 225px 300px, 280px 350px, 345px 420px;
+  animation: sourcream-fireflies 4.5s ease-in-out infinite alternate;
+}
+@keyframes sourcream-fireflies {
+  0% { background-position: 0 0, 70px 20px, -45px -15px, 110px 30px; opacity: .24; }
+  50% { background-position: 14px 10px, 45px 4px, -18px 15px, 85px 8px; opacity: .5; }
+  100% { background-position: 4px 18px, 62px 10px, -36px 4px, 98px 22px; opacity: .34; }
+}
+html.dark[data-anime-season="fall"] body::after {
+  opacity: .58;
+  background-image:
+    radial-gradient(ellipse 4px 2.3px at 24px 34px, rgba(232,154,84,.82) 98%, transparent),
+    radial-gradient(ellipse 5px 2.6px at 92px 118px, rgba(202,111,58,.78) 98%, transparent),
+    radial-gradient(ellipse 4px 2.2px at 58px 81px, rgba(227,183,91,.76) 98%, transparent),
+    radial-gradient(ellipse 5px 2.5px at 142px 196px, rgba(185,101,54,.72) 98%, transparent);
+  background-size: 170px 230px, 225px 300px, 280px 350px, 345px 420px;
+  animation: sourcream-leaves 15s linear infinite;
+}
+@keyframes sourcream-leaves {
+  0% { background-position: 0 -230px, 70px -300px, -45px -350px, 110px -420px; }
+  50% { background-position: 48px -115px, 30px -150px, 18px -175px, 62px -210px; }
+  100% { background-position: 0 0, 70px 0, -45px 0, 110px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.dark body::after { animation: none; }
+}
+html.dark header {
+  width: min(calc(100% - 1rem), 90rem) !important;
+  margin: .45rem auto 0 !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: .8rem !important;
+  background: rgba(13,14,18,.58) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+}
+html.dark .neo-card,
+html.dark .kryo-dock,
+html.dark #searchModalContent,
+html.dark #headerSearchInput,
+html.dark #headerSearchSuggestions,
+html.dark .docs-intro,
+html.dark .docs-sidebar,
+html.dark .docs-content,
+html.dark .docs-mobile-nav {
+  background: rgba(17,18,23,.66) !important;
+  border-color: rgba(255,255,255,.17) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+}
+html.dark .neo-card > div:last-child { background: rgba(17,18,23,.84) !important; }
+html.dark button,
+html.dark input[type="submit"],
+html.dark input[type="button"],
+html.dark a.rounded-full,
+html.dark a.rounded-xl,
+html.dark a.rounded-lg,
+html.dark .header-action-icon {
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.025) 56%, rgba(255,255,255,.055)) !important;
+  border-color: rgba(235,240,255,.24) !important;
+  color: #f4f4f5 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.13), inset 0 -1px rgba(255,255,255,.035), 0 2px 8px rgba(0,0,0,.2) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark button:hover,
+html.dark a.rounded-full:hover,
+html.dark a.rounded-xl:hover,
+html.dark a.rounded-lg:hover,
+html.dark .header-action-icon:hover {
+  background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.055) 58%, rgba(255,255,255,.09)) !important;
+  border-color: rgba(245,248,255,.4) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.2), 0 3px 12px rgba(0,0,0,.24) !important;
+}
+html.dark .kryo-btn-accent,
+html.dark .kryo-dock .kryo-dock-cta,
+html.dark .kryo-dock a.is-active {
+  background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.045) 56%, rgba(255,255,255,.075)) !important;
+  border-color: rgba(245,248,255,.32) !important;
+  color: #fff !important;
+}
+html.dark .slider-btn-prev,
+html.dark .slider-btn-next {
+  background: rgba(14,15,19,.58) !important;
+  border-color: rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+html.dark input,
+html.dark textarea,
+html.dark select { background: rgba(15,16,20,.74) !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.dark header,
+  html.dark .neo-card,
+  html.dark .kryo-dock,
+  html.dark #searchModalContent {
+    background: rgba(16,17,21,.96) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Match the reference's clear, smoked-glass controls without a frosted blur. */
+html.dark header,
+html.dark .neo-card,
+html.dark .kryo-dock,
+html.dark #searchModalContent,
+html.dark #headerSearchInput,
+html.dark #headerSearchSuggestions,
+html.dark .docs-intro,
+html.dark .docs-sidebar,
+html.dark .docs-content,
+html.dark .docs-mobile-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark header {
+  background: rgba(15,17,20,.82) !important;
+}
+html.dark .neo-card {
+  background: rgba(18,20,22,.45) !important;
+}
+html.dark .neo-card > div:last-child {
+  background: rgba(17,19,21,.62) !important;
+}
+html.dark .card-poster-badge {
+  border-color: rgba(240,244,248,.22) !important;
+  background: rgba(24,27,29,.72) !important;
+  color: rgba(250,251,252,.96) !important;
+}
+html.dark .neo-card > div:first-child > div.absolute[class*="top-2"] {
+  border: 1px solid rgba(235,240,242,.22) !important;
+  background: rgba(20,23,24,.76) !important;
+  color: rgba(248,249,250,.96) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .neo-card .rounded-full[class*="bg-"] {
+  border-color: rgba(235,240,242,.24) !important;
+  background: rgba(19,21,23,.84) !important;
+  color: rgba(248,249,250,.96) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3) !important;
+}
+html.dark .kryo-dock {
+  padding: .38rem .45rem !important;
+  gap: .2rem !important;
+  border-color: rgba(235,240,242,.17) !important;
+  border-radius: .8rem !important;
+  background: rgba(20,23,24,.65) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.24) !important;
+}
+html.dark .kryo-dock a,
+html.dark .kryo-dock button {
+  border: 1px solid transparent !important;
+  border-radius: .55rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(245,247,248,.86) !important;
+}
+html.dark .kryo-dock a:hover,
+html.dark .kryo-dock button:hover {
+  border-color: rgba(235,240,242,.12) !important;
+  background: rgba(235,240,242,.075) !important;
+}
+html.dark .kryo-dock a.is-active,
+html.dark .kryo-dock .kryo-dock-cta {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(235,240,242,.13) !important;
+  color: #fff !important;
+}
+html.dark .kryo-dock .kryo-dock-account {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  justify-content: center !important;
+  padding: .4rem !important;
+}
+html.dark .kryo-dock .kryo-dock-account svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.header-signin-icon {
+  display: inline-flex !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 1px solid var(--k-border) !important;
+  border-radius: .7rem !important;
+  background: var(--k-card) !important;
+  color: var(--k-fg) !important;
+}
+.header-signin-icon svg { width: 1.15rem; height: 1.15rem; }
+html.dark .header-signin-icon {
+  border-color: rgba(235,240,242,.19) !important;
+  background: rgba(24,27,29,.66) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 2px 8px rgba(0,0,0,.16) !important;
+  color: rgba(248,249,250,.94) !important;
+}
+html.dark .header-signin-icon:hover {
+  border-color: rgba(235,240,242,.32) !important;
+  background: rgba(235,240,242,.1) !important;
+}
+html.dark button,
+html.dark input[type="submit"],
+html.dark input[type="button"],
+html.dark a.rounded-full,
+html.dark a.rounded-xl,
+html.dark a.rounded-lg,
+html.dark .header-action-icon {
+  border-color: rgba(235,240,242,.19) !important;
+  background: rgba(24,27,29,.66) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 2px 8px rgba(0,0,0,.16) !important;
+  color: rgba(248,249,250,.94) !important;
+}
+html.dark button:hover,
+html.dark a.rounded-full:hover,
+html.dark a.rounded-xl:hover,
+html.dark a.rounded-lg:hover,
+html.dark .header-action-icon:hover {
+  border-color: rgba(235,240,242,.32) !important;
+  background: rgba(235,240,242,.1) !important;
+}
+html.dark .slider-btn-prev:hover,
+html.dark .slider-btn-next:hover,
+html.dark .slider-controls .slider-btn-prev:hover,
+html.dark .slider-controls .slider-btn-next:hover {
+  border-color: rgba(235,240,242,.32) !important;
+  background: rgba(235,240,242,.1) !important;
+  color: #fff !important;
+}
+html.dark .kryo-btn-accent {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(24,27,29,.66) !important;
+  color: rgba(248,249,250,.94) !important;
+}
+html.dark .ep-card,
+html.dark .ep-item,
+html.dark .pagination-button,
+html.dark .alphabet-letter,
+html.dark .show-more-button {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.58) !important;
+  color: rgba(248,249,250,.92) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.06) !important;
+}
+html.dark .ep-card:hover,
+html.dark .ep-item:hover,
+html.dark .pagination-button:hover,
+html.dark .alphabet-letter:hover,
+html.dark .show-more-button:hover {
+  border-color: rgba(235,240,242,.32) !important;
+  background: rgba(235,240,242,.1) !important;
+  color: #fff !important;
+}
+html.dark .ep-card:hover h3 { color: #fff !important; }
+html.dark [class~="bg-violet-600"],
+html.dark [class~="bg-purple-600"],
+html.dark [class~="bg-indigo-600"],
+html.dark [class~="bg-[var(--k-accent)]"] {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(24,27,29,.72) !important;
+  color: rgba(248,249,250,.94) !important;
+  box-shadow: none !important;
+}
+html.dark [class~="text-[var(--k-accent)]"],
+html.dark [class~="text-violet-600"],
+html.dark [class~="text-purple-600"] {
+  color: rgba(220,224,228,.76) !important;
+}
+html.dark .episode-watch-page #episode-section .ep-card.is-current:not(:hover) {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(24,27,29,.72) !important;
+  color: rgba(248,249,250,.94) !important;
+}
+html.dark .episode-audio-switch .variant-option.is-active {
+  border-color: rgba(235,240,242,.22) !important;
+  background: rgba(24,27,29,.76) !important;
+  color: #fff !important;
+}
+html.dark .card-watchlist-toggle,
+html.dark .detail-watchlist-anchor > button {
+  border-color: rgba(235,240,242,.24) !important;
+  background: rgba(19,21,23,.86) !important;
+  color: rgba(248,249,250,.96) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 3px 10px rgba(0,0,0,.22) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .watchlist-play-mark {
+  border-color: rgba(235,240,242,.3) !important;
+  background: rgba(19,21,23,.84) !important;
+  color: rgba(248,249,250,.96) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3) !important;
+}
+html.dark .watchlist-filter,
+html.dark .watchlist-filter.is-active,
+html.dark .watchlist-filter:hover {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(24,27,29,.66) !important;
+  color: rgba(248,249,250,.94) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07) !important;
+}
+html.dark .watchlist-status-badge {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(24,27,29,.76) !important;
+  color: rgba(248,249,250,.94) !important;
+}
+html.dark .card-watchlist-toggle:hover,
+html.dark .detail-watchlist-anchor > button:hover {
+  border-color: rgba(235,240,242,.44) !important;
+  background: rgba(29,32,34,.94) !important;
+  color: #fff !important;
+}
+html.dark .episode-progress-button:not(:disabled):hover,
+html.dark .episode-progress-button:not(:disabled):focus-visible {
+  border-color: rgba(235,240,242,.44) !important;
+  background: rgba(29,32,34,.94) !important;
+  color: #fff !important;
+}
+/* Match the episode controls to the site's shared button treatment. */
+html.dark .episode-watch-page .episode-audio-switch,
+html.dark .episode-watch-page #variantSwitcher {
+  gap: .5rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+html.dark .episode-watch-page .episode-audio-switch .variant-option,
+html.dark .episode-watch-page #variantSwitcher button,
+html.dark .episode-watch-page .episode-progress-button,
+html.dark .episode-watch-page .episode-player-controls > a,
+html.dark .episode-watch-page .episode-player-controls > span {
+  border: 1px solid var(--k-border) !important;
+  border-radius: .5rem !important;
+  background: color-mix(in oklab, var(--k-card) 85%, transparent) !important;
+  color: var(--k-fg) !important;
+  box-shadow: none !important;
+  transition: background-color 180ms var(--k-ease), color 180ms var(--k-ease), border-color 180ms var(--k-ease), transform 140ms var(--k-ease) !important;
+}
+html.dark .episode-watch-page .episode-audio-switch .variant-option.is-active,
+html.dark .episode-watch-page #variantSwitcher button.is-active {
+  border-color: var(--k-border) !important;
+  background: color-mix(in oklab, var(--k-card) 85%, transparent) !important;
+  color: var(--k-fg) !important;
+}
+html.dark .episode-watch-page .episode-audio-switch .variant-option:hover,
+html.dark .episode-watch-page #variantSwitcher button:hover,
+html.dark .episode-watch-page .episode-progress-button:not(:disabled):hover,
+html.dark .episode-watch-page .episode-progress-button:not(:disabled):focus-visible,
+html.dark .episode-watch-page .episode-player-controls > a:hover {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html.dark .episode-watch-page .episode-audio-switch .variant-option:active,
+html.dark .episode-watch-page .episode-progress-button:not(:disabled):active,
+html.dark .episode-watch-page .episode-player-controls > a:active {
+  transform: scale(.96) !important;
+}
+.episode-watch-page .episode-player-controls > span,
+.episode-watch-page .episode-progress-button:disabled {
+  cursor: not-allowed !important;
+  opacity: .55 !important;
+}
+.anime-empty-state {
+  min-height: 22rem;
+  border: 1px solid rgba(235,240,242,.2);
+  background: var(--k-card);
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+.anime-empty-icon {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border: 1px solid rgba(235,240,242,.22);
+  border-radius: .9rem;
+  background: rgba(235,240,242,.07);
+  color: var(--k-fg);
+}
+.anime-empty-icon svg { width: 1.8rem; height: 1.8rem; }
+.anime-empty-state h3 { margin: 0; color: var(--k-fg); }
+.anime-empty-state p { margin: 0; color: var(--k-muted); }
+.anime-empty-state p strong { color: var(--k-fg); }
+.anime-empty-actions { flex-wrap: wrap; justify-content: center; }
+.anime-empty-button {
+  min-height: 2.75rem;
+  border: 1px solid rgba(235,240,242,.22);
+  border-radius: .65rem;
+  background: rgba(19,21,23,.86);
+  color: var(--k-fg);
+  text-decoration: none;
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.anime-empty-button-primary { border-color: rgba(248,249,250,.85); background: #f4f4f5; color: #171717; }
+.anime-empty-button:hover,
+.anime-empty-button-primary:hover {
+  border-color: rgba(235,240,242,.44);
+  background: rgba(29,32,34,.94);
+  color: #fff;
+  box-shadow: inset 0 1px rgba(255,255,255,.1), 0 3px 10px rgba(0,0,0,.22);
+  transform: translateY(-1px);
+}
+.anime-empty-button:active { transform: scale(.98); }
+
+/* Shared project button skin, matching the dark header action buttons. */
+html.dark :is(
+  button:not(.card-watchlist-option):not(.watchlist-status-option),
+  input[type="submit"],
+  input[type="button"],
+  a.rounded-full,
+  a.rounded-xl,
+  a.rounded-lg,
+  .kryo-btn-accent,
+  .header-signin-icon,
+  .header-action-icon,
+  .kryo-dock .kryo-dock-cta,
+  .kryo-dock a.is-active,
+  .show-more-button,
+  .episode-progress-button,
+  .episode-audio-switch .variant-option,
+  .episode-watch-page #variantSwitcher button,
+  .episode-watch-page #variantSwitcher button.is-active,
+  .episode-player-controls > a,
+  .episode-player-controls > span,
+  .card-watchlist-toggle,
+  .detail-watchlist-anchor > button,
+  .watchlist-browse-link,
+  .watchlist-filter,
+  .pagination-button,
+  .slider-btn-prev,
+  .slider-btn-next,
+  .ep-chunk-tab,
+  .chunk-tab,
+  .anime-empty-button
+) {
+  border: .5px solid rgba(235,240,242,.19) !important;
+  border-radius: .7rem !important;
+  background: rgba(24,27,29,.66) !important;
+  color: rgba(248,249,250,.94) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 2px 8px rgba(0,0,0,.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: background-color 180ms var(--k-ease), color 180ms var(--k-ease), border-color 180ms var(--k-ease), transform 140ms var(--k-ease), box-shadow 180ms var(--k-ease) !important;
+}
+html.dark :is(
+  button:not(.card-watchlist-option):not(.watchlist-status-option):hover,
+  input[type="submit"]:hover,
+  input[type="button"]:hover,
+  a.rounded-full:hover,
+  a.rounded-xl:hover,
+  a.rounded-lg:hover,
+  .kryo-btn-accent:hover,
+  .header-signin-icon:hover,
+  .header-action-icon:hover,
+  .kryo-dock .kryo-dock-cta:hover,
+  .kryo-dock a.is-active:hover,
+  .show-more-button:hover,
+  .episode-progress-button:not(:disabled):hover,
+  .episode-progress-button:not(:disabled):focus-visible,
+  .episode-audio-switch .variant-option:hover,
+  .episode-watch-page #variantSwitcher button:hover,
+  .episode-player-controls > a:hover,
+  .card-watchlist-toggle:hover,
+  .detail-watchlist-anchor > button:hover,
+  .watchlist-browse-link:hover,
+  .watchlist-filter:hover,
+  .pagination-button:hover,
+  .slider-btn-prev:hover,
+  .slider-btn-next:hover,
+  .ep-chunk-tab:hover,
+  .chunk-tab:hover,
+  .anime-empty-button:hover
+) {
+  border-color: rgba(235,240,242,.32) !important;
+  background: rgba(32,35,37,.82) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 2px 8px rgba(0,0,0,.16) !important;
+  transform: none !important;
+}
+html.dark :is(
+  button:not(.card-watchlist-option):not(.watchlist-status-option):active,
+  input[type="submit"]:active,
+  input[type="button"]:active,
+  a.rounded-full:active,
+  a.rounded-xl:active,
+  a.rounded-lg:active,
+  .episode-audio-switch .variant-option:active,
+  .episode-watch-page #variantSwitcher button:active,
+  .episode-player-controls > a:active,
+  .episode-progress-button:not(:disabled):active,
+  .anime-empty-button:active
+) { transform: scale(.96) !important; }
+html.dark :is(button:disabled, .episode-player-controls > span, .episode-progress-button:disabled) {
+  cursor: not-allowed !important;
+  opacity: .55 !important;
+}
+html.dark .card-watchlist-menu .card-watchlist-option,
+html.dark .detail-watchlist-menu .watchlist-status-option {
+  border: 0 !important;
+  border-radius: .4rem !important;
+  background: transparent !important;
+  color: rgba(248,249,250,.94) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+html.dark .card-watchlist-menu .card-watchlist-option:hover,
+html.dark .card-watchlist-menu .card-watchlist-option:focus-visible,
+html.dark .detail-watchlist-menu .watchlist-status-option:hover,
+html.dark .detail-watchlist-menu .watchlist-status-option:focus-visible {
+  border: 0 !important;
+  background: rgba(235,240,242,.1) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html.dark .neo-card {
+  background: rgba(18,20,22,.28) !important;
+}
+html.dark .neo-card > div:last-child {
+  background: rgba(17,19,21,.36) !important;
+}
+html.dark .card-watchlist-menu,
+html.dark .detail-watchlist-menu {
+  border-color: rgba(235,240,242,.2) !important;
+  background: rgba(20,23,24,.9) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .anime-detail-hero {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.58) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .card-watchlist-option:hover,
+html.dark .card-watchlist-option:focus-visible,
+html.dark .detail-watchlist-menu .watchlist-status-option:hover,
+html.dark .detail-watchlist-menu .watchlist-status-option:focus-visible {
+  border-color: rgba(235,240,242,.14) !important;
+  background: rgba(235,240,242,.1) !important;
+  color: #fff !important;
+}
+html.dark #matrix-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: .64;
+}
+html.dark body::before {
+  background: #000 !important;
+  background-image: none !important;
+}
+html.dark .episode-watch-page .episode-player-toolbar {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.58) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .auth-page .auth-card {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.62) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.dark .anime-empty-state {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.5) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.05) !important;
+}
+html.dark .episode-watch-page .episode-progress-panel {
+  border-color: rgba(235,240,242,.18) !important;
+  background: rgba(24,27,29,.5) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.05) !important;
+}
+html.dark body.episode-watch-page .episode-progress-panel button#progressButton {
+  border-color: rgba(235,240,242,.19) !important;
+  background: rgba(24,27,29,.5) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.05) !important;
+}
+html.dark .episode-watch-page .neo-card:hover .episode-player-controls > a {
+  transform: none !important;
+}
+html.dark .episode-watch-page .neo-card:hover .episode-player-controls span {
+  transform: none !important;
+}
+html.dark body::after { display: none !important; }
+html.dark {
+  scrollbar-color: rgba(255,255,255,.42) transparent !important;
+}
+html.dark::-webkit-scrollbar-track,
+html.dark ::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+html.dark::-webkit-scrollbar-thumb,
+html.dark ::-webkit-scrollbar-thumb {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.42) !important;
+}
+html.dark::-webkit-scrollbar-thumb:hover,
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,.62) !important;
+}
+@media (max-width: 639px) {
+  body.episode-watch-page,
+  body.anime-detail-page {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+  }
+}

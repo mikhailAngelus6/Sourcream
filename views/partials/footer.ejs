@@ -1,0 +1,69 @@
+<!-- Floating Bottom Navigation Dock (Home only, no version text) -->
+<nav class="kryo-dock" id="kryoDock" aria-label="Quick navigation" style="display: none;">
+  <a href="/terbaru" data-dock-path="/terbaru"><span>Latest</span></a>
+  <a href="/musim-baru" data-dock-path="/musim-baru"><span>Newest</span></a>
+  <a href="/populer" data-dock-path="/populer"><span>Popular</span></a>
+  <a href="/komik" data-dock-path="/komik"><span>Comics</span></a>
+  <a href="/movies?order=terbaru" data-dock-path="/movies"><span>Movie Latest</span></a>
+  <a href="/movies?order=populer" data-dock-path="/movies"><span>Movie Popular</span></a>
+  <a href="/docs" data-dock-path="/docs">
+    <span>Docs</span>
+  </a>
+  <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+    <a href="/watchlist" class="kryo-dock-cta">Watchlist</a>
+  <% } else { %>
+    <a href="/login" class="kryo-dock-cta kryo-dock-account" aria-label="Sign in" title="Sign in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.25" />
+        <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+      </svg>
+    </a>
+  <% } %>
+</nav>
+
+<!-- Back to Top Button (Bottom Right) -->
+<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top"
+  style="display: none;"
+  class="fixed bottom-5 right-5 z-50 h-10 w-10 items-center justify-center rounded-lg border border-[var(--k-border)] bg-[var(--k-card)] text-[var(--k-fg)] shadow-lg cursor-pointer hover:border-[var(--k-accent)] hover:bg-[var(--k-accent)] hover:text-[var(--k-accent-fg)] transition-colors">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+  </svg>
+</button>
+
+<script>
+  (function() {
+    var path = window.location.pathname;
+    var dock = document.getElementById('kryoDock');
+    if (dock && (path === '/' || path === '')) {
+      dock.style.display = 'inline-flex';
+    }
+    document.querySelectorAll('.kryo-dock a[data-dock-path]').forEach(function(a) {
+      var target = a.getAttribute('data-dock-path');
+      var active = (target === '/' && path === '/') || (target !== '/' && path.startsWith(target));
+      a.classList.toggle('is-active', active);
+    });
+
+    var topBtn = document.getElementById('backToTopBtn');
+    if (topBtn) {
+      window.addEventListener('scroll', function() {
+        topBtn.style.display = window.scrollY > 240 ? 'inline-flex' : 'none';
+      }, { passive: true });
+      topBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>
+
+<div id="searchModal" class="z-50 hidden fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300 p-6">
+    <div id="searchModalContent" class="bg-[var(--k-card)] border border-[var(--k-border)] p-6 rounded-lg shadow-lg w-full md:max-w-md transform scale-75 opacity-0 transition-all duration-300">
+		<form action="/pencarian">
+			<h2 class="text-sm font-extrabold uppercase tracking-widest mb-4">Search Anime</h2>
+			<input name="q" type="text" placeholder="Enter anime title..." class="w-full p-3 text-sm font-semibold rounded-lg outline-none">
+			<div class="mt-4 flex gap-2 justify-end">
+				<button type="button" id="closeSearchModal" class="px-4 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer">Close</button>
+				<button type="submit" class="px-5 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer">Search →</button>
+			</div>
+		</form>
+    </div>
+</div>

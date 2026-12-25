@@ -1,0 +1,42 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+	document.documentElement.classList.add('dark');
+	document.documentElement.setAttribute('data-theme', 'dark');
+	document.documentElement.style.backgroundColor = '#171717';
+	window.goBack = function(fallbackUrl) {
+		let previousPage;
+		try { previousPage = new URL(document.referrer); } catch (error) {}
+		const sameSite = previousPage?.origin === window.location.origin;
+		const authPage = sameSite && /^\/(?:login|register)\/?$/i.test(previousPage.pathname);
+		if (sameSite && !authPage && document.referrer !== window.location.href) {
+			window.history.back();
+		} else if (authPage && window.history.length > 2) {
+			window.history.go(-2);
+		} else {
+			window.location.assign(fallbackUrl || '/');
+		}
+	};
+</script>
+
+<script>
+	(function() {
+		const parts = new Intl.DateTimeFormat('en-US', {
+			timeZone: 'Asia/Tokyo',
+			month: 'numeric'
+		}).formatToParts(new Date());
+		const month = Number(parts.find(part => part.type === 'month')?.value) - 1;
+		const season = month < 3 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'fall';
+		document.documentElement.dataset.animeSeason = season;
+	})();
+</script>
+
+<link rel="icon" type="image/png" href="/assets/images/logo.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I-As.Dev">
+<meta property="og:locale" content="id_ID">
+
+<link rel="preload" href="/assets/fonts/teletext-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/css/styles.css" rel="stylesheet">
+<link href="/assets/css/kryo.css?v=20261225-watchlist-text-bookmark" rel="stylesheet">

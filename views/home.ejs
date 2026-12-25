@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title><%= site_title %></title>
+	<meta name="description" content="<%= site_desc %>">
+	<meta name="keywords" content="<%= site_keyword %>">
+	<meta property="og:title" content="<%= site_title %>">
+	<meta property="og:description" content="<%= site_desc %>">
+	<meta property="og:url" content="https://<%= site_url %>">
+	<meta property="og:image" content="https://<%= site_url %>/assets/images/og.png">
+	<%- include('partials/head'); %>
+	<style>
+		.slider-track::-webkit-scrollbar {
+			display: none;
+		}
+	</style>
+</head>
+<body class="bg-[#EAE7DE] dark:bg-[#111216] text-black dark:text-white min-h-screen flex flex-col font-sans">
+	<%- include('partials/header'); %>
+	
+	<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 md:py-6 flex flex-col gap-8 md:gap-10">
+		
+		<!-- SECTION 1: LATEST EPISODES -->
+		<section class="w-full flex flex-col gap-3">
+			<div class="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white/20 gap-2">
+				<div class="flex items-center gap-2 min-w-0">
+					<h2 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tight text-black dark:text-white truncate">
+						Latest Episodes
+					</h2>
+				</div>
+				<a href="/terbaru?order=baru" class="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5F3EF] dark:bg-[#181920] hover:bg-[#FACC15] hover:text-black hover:border-black dark:hover:bg-[#FACC15] dark:hover:text-black dark:hover:border-black text-black dark:text-white border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1.5px_1.5px_0px_0px_rgba(255,255,255,0.25)] transition-colors font-black uppercase text-[10px] sm:text-xs tracking-wider cursor-pointer">
+					<span>View All</span>
+					<span>→</span>
+				</a>
+			</div>
+
+			<!-- NETFLIX-STYLE SLIDER CONTAINER -->
+			<div class="relative group/slider w-full">
+				<button type="button" aria-label="Scroll left" class="slider-btn-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+				</button>
+
+				<div class="slider-track flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth py-2 px-1 select-none" style="scrollbar-width: none; -ms-overflow-style: none;">
+					<% if (data.latestEpisodes && data.latestEpisodes.length > 0) { %>
+						<% data.latestEpisodes.slice(0, 10).forEach(item => { %>
+							<div class="flex-shrink-0 w-[140px] xs:w-[155px] sm:w-[175px] md:w-[195px] lg:w-[210px]">
+								<a href="/anime/<%= item.slug %>" class="neo-card flex flex-col h-full bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] group relative">
+									<div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+										<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+										<div class="card-poster-badges">
+											<span class="card-poster-badge card-poster-badge-release">EP · <%= item.releasedDateLabel || 'RELEASE DATE UNKNOWN' %></span>
+										</div>
+										<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+											<div class="card-play-indicator w-10 h-10 rounded-full flex items-center justify-center shadow-md transform scale-75 group-hover:scale-100 transition-transform">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+											</div>
+										</div>
+									</div>
+									<div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between bg-white dark:bg-[#181920] border-t-2 border-black dark:border-white/10">
+										<h3 class="text-xs font-bold text-black dark:text-white line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-[#FACC15] transition-colors">
+											<%= item.title %>
+										</h3>
+										<div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold">
+											<span><%= item.status || 'Sub / Dub' %></span>
+											<span class="text-black dark:text-white font-bold"><%= item.episodes || 'Episode' %></span>
+										</div>
+									</div>
+								</a>
+							</div>
+						<% }); %>
+					<% } else { %>
+						<div class="py-8 text-neutral-500 font-bold text-sm">No latest episodes available.</div>
+					<% } %>
+				</div>
+
+				<button type="button" aria-label="Scroll right" class="slider-btn-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+				</button>
+			</div>
+		</section>
+
+		<!-- SECTION 2: NEW SEASON ANIME -->
+		<section class="w-full flex flex-col gap-3">
+			<div class="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white/20 gap-2">
+				<div class="flex items-center gap-2 min-w-0">
+					<h2 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tight text-black dark:text-white truncate">
+						New Season Anime
+					</h2>
+				</div>
+				<a href="/musim-baru" class="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5F3EF] dark:bg-[#181920] hover:bg-[#FACC15] hover:text-black hover:border-black dark:hover:bg-[#FACC15] dark:hover:text-black dark:hover:border-black text-black dark:text-white border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1.5px_1.5px_0px_0px_rgba(255,255,255,0.25)] transition-colors font-black uppercase text-[10px] sm:text-xs tracking-wider cursor-pointer">
+					<span>View All</span>
+					<span>→</span>
+				</a>
+			</div>
+
+			<!-- NETFLIX-STYLE SLIDER CONTAINER -->
+			<div class="relative group/slider w-full">
+				<button type="button" aria-label="Scroll left" class="slider-btn-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+				</button>
+
+				<div class="slider-track flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth py-2 px-1 select-none" style="scrollbar-width: none; -ms-overflow-style: none;">
+					<% if (data.newSeason && data.newSeason.length > 0) { %>
+						<% data.newSeason.slice(0, 10).forEach(item => { %>
+							<div class="flex-shrink-0 w-[140px] xs:w-[155px] sm:w-[175px] md:w-[195px] lg:w-[210px]">
+								<a href="/anime/<%= item.slug %>" class="neo-card flex flex-col h-full bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] group relative">
+									<div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+										<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+										<div class="card-poster-badges"><span class="card-poster-badge card-poster-badge-release"><%= item.seasonYearLabel || 'CURRENT SEASON' %></span></div>
+										<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+											<div class="card-play-indicator w-10 h-10 rounded-full flex items-center justify-center shadow-md transform scale-75 group-hover:scale-100 transition-transform">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+											</div>
+										</div>
+									</div>
+									<div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between bg-white dark:bg-[#181920] border-t-2 border-black dark:border-white/10">
+										<h3 class="text-xs font-bold text-black dark:text-white line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-[#FACC15] transition-colors">
+											<%= item.title %>
+										</h3>
+										<div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold">
+											<span><%= item.type || 'TV' %></span>
+											<span class="text-black dark:text-white font-bold">Watch →</span>
+										</div>
+									</div>
+								</a>
+							</div>
+						<% }); %>
+					<% } else { %>
+						<div class="py-8 text-neutral-500 font-bold text-sm">No new season anime found.</div>
+					<% } %>
+				</div>
+
+				<button type="button" aria-label="Scroll right" class="slider-btn-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+				</button>
+			</div>
+		</section>
+
+		<!-- SECTION 3: POPULAR ANIME -->
+		<section class="w-full flex flex-col gap-3">
+			<div class="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white/20 gap-2">
+				<div class="flex items-center gap-2 min-w-0">
+					<h2 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tight text-black dark:text-white truncate">
+						Popular Anime
+					</h2>
+				</div>
+				<a href="/populer" class="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5F3EF] dark:bg-[#181920] hover:bg-[#FACC15] hover:text-black hover:border-black dark:hover:bg-[#FACC15] dark:hover:text-black dark:hover:border-black text-black dark:text-white border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1.5px_1.5px_0px_0px_rgba(255,255,255,0.25)] transition-colors font-black uppercase text-[10px] sm:text-xs tracking-wider cursor-pointer">
+					<span>View All</span>
+					<span>→</span>
+				</a>
+			</div>
+
+			<!-- NETFLIX-STYLE SLIDER CONTAINER -->
+			<div class="relative group/slider w-full">
+				<button type="button" aria-label="Scroll left" class="slider-btn-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+				</button>
+
+				<div class="slider-track flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth py-2 px-1 select-none" style="scrollbar-width: none; -ms-overflow-style: none;">
+					<% if (data.popular && data.popular.length > 0) { %>
+						<% data.popular.slice(0, 10).forEach(item => { %>
+							<div class="flex-shrink-0 w-[140px] xs:w-[155px] sm:w-[175px] md:w-[195px] lg:w-[210px]">
+								<a href="/anime/<%= item.slug %>" class="neo-card flex flex-col h-full bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] group relative">
+									<div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+										<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+										<div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-black uppercase shadow-xs">
+											POPULER
+										</div>
+										<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+											<div class="card-play-indicator w-10 h-10 rounded-full flex items-center justify-center shadow-md transform scale-75 group-hover:scale-100 transition-transform">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+											</div>
+										</div>
+									</div>
+									<div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between bg-white dark:bg-[#181920] border-t-2 border-black dark:border-white/10">
+										<h3 class="text-xs font-bold text-black dark:text-white line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-[#FACC15] transition-colors">
+											<%= item.title %>
+										</h3>
+										<div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold">
+											<span><%= item.type || 'TV' %></span>
+											<span class="text-black dark:text-white font-bold">Watch →</span>
+										</div>
+									</div>
+								</a>
+							</div>
+						<% }); %>
+					<% } else { %>
+						<div class="py-8 text-neutral-500 font-bold text-sm">No popular anime found.</div>
+					<% } %>
+				</div>
+
+				<button type="button" aria-label="Scroll right" class="slider-btn-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+				</button>
+			</div>
+		</section>
+
+		<!-- SECTION 4: NEW ANIME MOVIES -->
+		<section class="w-full flex flex-col gap-3">
+			<div class="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white/20 gap-2">
+				<div class="flex items-center gap-2 min-w-0">
+					<h2 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tight text-black dark:text-white truncate">
+						Movie Latest
+					</h2>
+				</div>
+				<a href="/movies?order=terbaru" class="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5F3EF] dark:bg-[#181920] hover:bg-[#FACC15] hover:text-black hover:border-black dark:hover:bg-[#FACC15] dark:hover:text-black dark:hover:border-black text-black dark:text-white border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1.5px_1.5px_0px_0px_rgba(255,255,255,0.25)] transition-colors font-black uppercase text-[10px] sm:text-xs tracking-wider cursor-pointer">
+					<span>View All</span>
+					<span>→</span>
+				</a>
+			</div>
+
+			<!-- NETFLIX-STYLE SLIDER CONTAINER -->
+			<div class="relative group/slider w-full">
+				<button type="button" aria-label="Scroll left" class="slider-btn-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+				</button>
+
+				<div class="slider-track flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth py-2 px-1 select-none" style="scrollbar-width: none; -ms-overflow-style: none;">
+					<% if (data.newMovies && data.newMovies.length > 0) { %>
+						<% data.newMovies.slice(0, 10).forEach(item => { %>
+							<div class="flex-shrink-0 w-[140px] xs:w-[155px] sm:w-[175px] md:w-[195px] lg:w-[210px]">
+								<a href="/anime/<%= item.slug %>" class="neo-card flex flex-col h-full bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] group relative">
+									<div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+										<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+										<div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-black uppercase shadow-xs">
+											MOVIE
+										</div>
+										<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+											<div class="card-play-indicator w-10 h-10 rounded-full flex items-center justify-center shadow-md transform scale-75 group-hover:scale-100 transition-transform">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+											</div>
+										</div>
+									</div>
+									<div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between bg-white dark:bg-[#181920] border-t-2 border-black dark:border-white/10">
+										<h3 class="text-xs font-bold text-black dark:text-white line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-[#FACC15] transition-colors">
+											<%= item.title %>
+										</h3>
+										<div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold">
+											<span><%= item.episodes || 'New Release' %></span>
+											<span class="text-black dark:text-white font-bold">Watch →</span>
+										</div>
+									</div>
+								</a>
+							</div>
+						<% }); %>
+					<% } else { %>
+						<div class="py-8 text-neutral-500 font-bold text-sm">No latest movies found.</div>
+					<% } %>
+				</div>
+
+				<button type="button" aria-label="Scroll right" class="slider-btn-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+				</button>
+			</div>
+		</section>
+
+		<!-- SECTION 5: POPULAR ANIME MOVIES -->
+		<section class="w-full flex flex-col gap-3">
+			<div class="flex items-center justify-between pb-2 border-b-2 border-black dark:border-white/20 gap-2">
+				<div class="flex items-center gap-2 min-w-0">
+					<h2 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tight text-black dark:text-white truncate">
+						Movie Most Popular
+					</h2>
+				</div>
+				<a href="/movies?order=populer" class="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5F3EF] dark:bg-[#181920] hover:bg-[#FACC15] hover:text-black hover:border-black dark:hover:bg-[#FACC15] dark:hover:text-black dark:hover:border-black text-black dark:text-white border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1.5px_1.5px_0px_0px_rgba(255,255,255,0.25)] transition-colors font-black uppercase text-[10px] sm:text-xs tracking-wider cursor-pointer">
+					<span>View All</span>
+					<span>→</span>
+				</a>
+			</div>
+
+			<!-- NETFLIX-STYLE SLIDER CONTAINER -->
+			<div class="relative group/slider w-full">
+				<button type="button" aria-label="Scroll left" class="slider-btn-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+				</button>
+
+				<div class="slider-track flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth py-2 px-1 select-none" style="scrollbar-width: none; -ms-overflow-style: none;">
+					<% if (data.popularMovies && data.popularMovies.length > 0) { %>
+						<% data.popularMovies.slice(0, 10).forEach(item => { %>
+							<div class="flex-shrink-0 w-[140px] xs:w-[155px] sm:w-[175px] md:w-[195px] lg:w-[210px]">
+								<a href="/anime/<%= item.slug %>" class="neo-card flex flex-col h-full bg-white dark:bg-[#181920] border-2 border-black dark:border-white/20 rounded-2xl overflow-hidden shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.15)] group relative">
+									<div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+										<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+										<div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#FACC15] text-black text-[10px] font-black uppercase shadow-xs">
+											TOP RATING
+										</div>
+										<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+											<div class="card-play-indicator w-10 h-10 rounded-full flex items-center justify-center shadow-md transform scale-75 group-hover:scale-100 transition-transform">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+											</div>
+										</div>
+									</div>
+									<div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between bg-white dark:bg-[#181920] border-t-2 border-black dark:border-white/10">
+										<h3 class="text-xs font-bold text-black dark:text-white line-clamp-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-[#FACC15] transition-colors">
+											<%= item.title %>
+										</h3>
+										<div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-neutral-200 dark:border-neutral-800 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold">
+											<span>★ Top Rated</span>
+											<span class="text-black dark:text-white font-bold">Watch →</span>
+										</div>
+									</div>
+								</a>
+							</div>
+						<% }); %>
+					<% } else { %>
+						<div class="py-8 text-neutral-500 font-bold text-sm">No popular movie data available.</div>
+					<% } %>
+				</div>
+
+				<button type="button" aria-label="Scroll right" class="slider-btn-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FACC15] text-black border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 disabled:opacity-0 cursor-pointer">
+					<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+				</button>
+			</div>
+		</section>
+
+
+	</main>
+	
+	<%- include('partials/footer'); %>
+	<%- include('partials/script'); %>
+
+	<!-- CLIENT-SIDE SLIDERS SCRIPT -->
+	<script>
+		// 1. Hero Spotlight Auto-rotator
+		(function() {
+			const slides = document.querySelectorAll('.hero-slide');
+			const dots = document.querySelectorAll('.hero-dot');
+			const prevBtn = document.getElementById('heroPrevBtn');
+			const nextBtn = document.getElementById('heroNextBtn');
+			if (!slides.length) return;
+
+			let currentSlide = 0;
+			const total = slides.length;
+			let autoSlideTimer = null;
+
+			function showSlide(index) {
+				currentSlide = (index + total) % total;
+				slides.forEach((slide, i) => {
+					if (i === currentSlide) {
+						slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+						slide.classList.add('opacity-100', 'pointer-events-auto', 'z-10');
+					} else {
+						slide.classList.remove('opacity-100', 'pointer-events-auto', 'z-10');
+						slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+					}
+				});
+				dots.forEach((dot, i) => {
+					if (i === currentSlide) {
+						dot.className = 'hero-dot w-5 h-2 rounded-full bg-[#FACC15] transition-all';
+					} else {
+						dot.className = 'hero-dot w-2 h-2 rounded-full bg-white/40 transition-all';
+					}
+				});
+			}
+
+			function nextSlide() { showSlide(currentSlide + 1); }
+			function prevSlide() { showSlide(currentSlide - 1); }
+			function startAuto() { stopAuto(); autoSlideTimer = setInterval(nextSlide, 6000); }
+			function stopAuto() { if (autoSlideTimer) clearInterval(autoSlideTimer); }
+
+			if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startAuto(); });
+			if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startAuto(); });
+			dots.forEach(dot => {
+				dot.addEventListener('click', (e) => {
+					const idx = parseInt(e.target.dataset.slide);
+					if (!isNaN(idx)) { showSlide(idx); startAuto(); }
+				});
+			});
+
+			const banner = document.getElementById('heroSpotlight');
+			if (banner) {
+				banner.addEventListener('mouseenter', stopAuto);
+				banner.addEventListener('mouseleave', startAuto);
+			}
+			startAuto();
+		})();
+
+		// 2. Netflix-Style Horizontal Slider Scroll & Drag Controller
+		(function() {
+			document.querySelectorAll('.group\\/slider').forEach(slider => {
+				const track = slider.querySelector('.slider-track');
+				const section = slider.closest('section');
+				const heading = section?.querySelector(':scope > div:first-child');
+				let controls = heading?.querySelector('.slider-controls');
+				if (heading && !controls) {
+					controls = document.createElement('div');
+					controls.className = 'slider-controls';
+					const viewAll = heading.querySelector('a[href]');
+					heading.insertBefore(controls, viewAll || null);
+				}
+				const prevBtn = slider.querySelector('.slider-btn-prev');
+				const nextBtn = slider.querySelector('.slider-btn-next');
+				if (controls) [prevBtn, nextBtn].filter(Boolean).forEach(button => controls.append(button));
+				if (!track) return;
+
+				function updateButtons() {
+					if (prevBtn) {
+						prevBtn.style.visibility = track.scrollLeft <= 10 ? 'hidden' : 'visible';
+					}
+					if (nextBtn) {
+						nextBtn.style.visibility = (track.scrollLeft + track.clientWidth >= track.scrollWidth - 15) ? 'hidden' : 'visible';
+					}
+				}
+
+				if (prevBtn) {
+					prevBtn.addEventListener('click', () => {
+						track.scrollBy({ left: -(track.clientWidth * 0.75), behavior: 'smooth' });
+					});
+				}
+				if (nextBtn) {
+					nextBtn.addEventListener('click', () => {
+						track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' });
+					});
+				}
+
+				track.addEventListener('scroll', updateButtons, { passive: true });
+				window.addEventListener('resize', updateButtons);
+				setTimeout(updateButtons, 300);
+
+				// Mouse drag scroll
+				let isDown = false;
+				let startX = 0;
+				let scrollLeftPos = 0;
+
+				track.addEventListener('mousedown', (e) => {
+					isDown = true;
+					startX = e.pageX - track.offsetLeft;
+					scrollLeftPos = track.scrollLeft;
+					track.style.cursor = 'grabbing';
+				});
+				window.addEventListener('mouseup', () => {
+					isDown = false;
+					if (track) track.style.cursor = '';
+				});
+				track.addEventListener('mousemove', (e) => {
+					if (!isDown) return;
+					e.preventDefault();
+					const x = e.pageX - track.offsetLeft;
+					const walk = (x - startX) * 1.5;
+					track.scrollLeft = scrollLeftPos - walk;
+				});
+			});
+		})();
+	</script>
+</body>
+</html>

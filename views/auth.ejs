@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= site_title %></title>
+  <%- include('partials/head'); %>
+  <style>
+    .auth-page {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      background: var(--k-bg) !important;
+    }
+    .auth-shell { width: min(100%, 28rem); }
+    .auth-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.5rem, 5vw, 2.25rem);
+      border: 1px solid var(--k-border);
+      border-radius: .75rem;
+      background: var(--k-card);
+      box-shadow: none;
+    }
+    .auth-brand { display: block; width: min(100%, 22rem); }
+    .auth-brand img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .auth-heading { margin-top: 2rem; }
+    .auth-heading h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.5rem) !important; }
+    .auth-heading p { margin: .45rem 0 0; color: var(--k-muted); font-size: .9rem; }
+    .auth-form { display: grid; gap: 1.15rem; margin-top: 1.75rem; }
+    .auth-field { display: grid; gap: .45rem; color: var(--k-fg); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .auth-field input {
+      width: 100%;
+      min-height: 3.15rem;
+      box-sizing: border-box;
+      padding: .75rem .9rem;
+      border: 1px solid var(--k-border);
+      border-radius: .65rem;
+      outline: none;
+      background: var(--k-bg);
+      color: var(--k-fg);
+      font-size: .9rem;
+      letter-spacing: normal;
+      text-transform: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .auth-field input::placeholder { color: var(--k-muted); opacity: .8; }
+    .auth-field input:focus { border-color: var(--k-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-accent) 18%, transparent); }
+    .auth-error {
+      margin-top: 1.25rem;
+      padding: .75rem .85rem;
+      border: 1px solid color-mix(in srgb, #ef476f 55%, var(--k-border));
+      border-radius: .6rem;
+      background: color-mix(in srgb, #ef476f 10%, var(--k-card));
+      color: var(--k-fg);
+      font-size: .82rem;
+    }
+    .auth-submit {
+      display: flex;
+      min-height: 3.2rem;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: .25rem;
+      border: 1px solid var(--k-accent) !important;
+      border-radius: .65rem;
+      background: var(--k-accent) !important;
+      color: var(--k-accent-fg) !important;
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: filter 160ms ease, transform 160ms ease;
+    }
+    .auth-submit::before, .auth-submit::after { display: none !important; content: none !important; }
+    .auth-submit > span {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 0;
+      background: transparent !important;
+      color: inherit !important;
+      box-shadow: none !important;
+    }
+    .auth-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .auth-submit:active { transform: translateY(0); }
+    .auth-switch { margin: 1.35rem 0 0; color: var(--k-muted); font-size: .84rem; text-align: center; }
+    .auth-switch a { margin-left: .25rem; color: var(--k-fg); font-weight: 800; text-decoration: underline; text-decoration-color: var(--k-accent); text-underline-offset: .22rem; }
+    .auth-back { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .9rem; color: var(--k-muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+    .auth-back:hover { color: var(--k-fg); }
+    @media (prefers-reduced-motion: reduce) {
+      .auth-field input, .auth-submit { transition: none; }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <a href="/" onclick="event.preventDefault(); goBack('/');" class="auth-back rounded-lg inline-flex items-center px-3 py-2"><span aria-hidden="true">←</span> Back to Sourcream</a>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a href="/" class="auth-brand" aria-label="Sourcream Anime Streaming home">
+        <img src="/assets/images/logo-anime-transparent.png" alt="Sourcream Anime Streaming">
+      </a>
+
+      <div class="auth-heading">
+        <h1 id="auth-title"><%= mode === 'login' ? 'Sign In' : 'Create Account' %></h1>
+        <p><%= mode === 'login' ? 'Save anime and continue watching.' : 'Create an account to save your anime watchlist.' %></p>
+      </div>
+
+      <% if (error) { %>
+        <div class="auth-error" role="alert"><%= error %></div>
+      <% } %>
+
+      <form action="/<%= mode === 'login' ? 'login' : 'register' %>" method="POST" class="auth-form">
+        <% if (mode === 'register') { %>
+          <label class="auth-field" for="username">Username
+            <input id="username" name="username" type="text" minlength="3" maxlength="32" required autocomplete="username">
+          </label>
+        <% } %>
+        <label class="auth-field" for="email">Email
+          <input id="email" name="email" type="email" required autocomplete="email">
+        </label>
+        <label class="auth-field" for="password">Password
+          <input id="password" name="password" type="password" minlength="<%= mode === 'register' ? 10 : 1 %>" maxlength="72" required autocomplete="<%= mode === 'login' ? 'current-password' : 'new-password' %>">
+        </label>
+        <button type="submit" class="auth-submit"><span><%= mode === 'login' ? 'Sign In' : 'Create Account' %><span aria-hidden="true">→</span></span></button>
+      </form>
+
+      <p class="auth-switch">
+        <%= mode === 'login' ? 'Don’t have an account?' : 'Already have an account?' %>
+        <a href="/<%= mode === 'login' ? 'register' : 'login' %>"><%= mode === 'login' ? 'Register' : 'Sign In' %></a>
+      </p>
+    </section>
+  </div>
+  <%- include('partials/script'); %>
+</body>
+</html>
