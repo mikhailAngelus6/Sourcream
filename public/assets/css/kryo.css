@@ -704,6 +704,11 @@ body .ep-card:hover > div:last-child {
   background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
   color: var(--k-fg) !important;
 }
+.card-watchlist-option.is-selected {
+  background: color-mix(in srgb, var(--k-accent) 24%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+  font-weight: 800 !important;
+}
 .anime-detail-hero { z-index: 30; }
 .detail-watchlist-anchor { z-index: 40; isolation: isolate; }
 .detail-watchlist-menu {
@@ -734,6 +739,26 @@ body .ep-card:hover > div:last-child {
 .detail-watchlist-menu .watchlist-status-option:focus-visible {
   background: color-mix(in srgb, var(--k-accent) 30%, var(--k-card)) !important;
   color: var(--k-fg) !important;
+}
+.detail-watchlist-menu .watchlist-status-option.is-selected {
+  background: color-mix(in srgb, var(--k-accent) 24%, var(--k-card)) !important;
+  color: var(--k-fg) !important;
+  font-weight: 800 !important;
+}
+.card-watchlist-option.is-selected::after,
+.detail-watchlist-menu .watchlist-status-option.is-selected::after {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  float: right;
+  margin: 0.45rem 0.15rem 0 1rem;
+  border-radius: 50%;
+  background: #fff;
+}
+.detail-watchlist-anchor > button.is-saved {
+  border-color: var(--k-accent) !important;
+  background: color-mix(in srgb, var(--k-accent) 14%, var(--k-card)) !important;
 }
 @media (hover: none), (pointer: coarse) {
   .card-watchlist-toggle,
@@ -922,8 +947,6 @@ main section {
   border-color: var(--k-accent) !important;
   color: var(--k-accent-fg) !important;
 }
-.episode-watch-page #synopsis-box { color: var(--k-muted) !important; }
-
 /* Use one font with a readable, consistent type scale across the site. */
 body, body * { font-family: var(--k-font) !important; }
 body {
@@ -1597,9 +1620,6 @@ html.dark header {
   margin: .45rem auto 0 !important;
   border: 1px solid rgba(255,255,255,.16) !important;
   border-radius: .8rem !important;
-  background: rgba(13,14,18,.58) !important;
-  backdrop-filter: blur(22px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
 }
 html.dark .neo-card,
 html.dark .kryo-dock,
@@ -1667,8 +1687,7 @@ html.dark select { background: rgba(15,16,20,.74) !important; }
   }
 }
 
-/* Match the reference's clear, smoked-glass controls without a frosted blur. */
-html.dark header,
+/* Keep the fixed header translucent while preserving contrast for its controls. */
 html.dark .neo-card,
 html.dark .kryo-dock,
 html.dark #searchModalContent,
@@ -1682,7 +1701,10 @@ html.dark .docs-mobile-nav {
   -webkit-backdrop-filter: none !important;
 }
 html.dark header {
-  background: rgba(15,17,20,.82) !important;
+  background: rgba(18,20,22,.28) !important;
+  border-color: rgba(235,240,242,.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 html.dark .neo-card {
   background: rgba(18,20,22,.45) !important;
@@ -2186,4 +2208,16 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   body.anime-detail-page {
     padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
   }
+}
+html.dark .detail-watchlist-anchor > button.is-saved {
+  border-color: rgba(235,240,242,.42) !important;
+  background: rgba(29,32,34,.94) !important;
+}
+html.dark .detail-watchlist-menu .watchlist-status-option.is-selected {
+  background: rgba(235,240,242,.14) !important;
+  color: #fff !important;
+}
+html.dark .card-watchlist-menu .card-watchlist-option.is-selected {
+  background: rgba(235,240,242,.14) !important;
+  color: #fff !important;
 }

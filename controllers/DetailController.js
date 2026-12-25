@@ -1,4 +1,5 @@
 const apiClient = require('../services/InternalApiClient');
+const { getAnimeRelations } = require('../services/AnimeRelationsService');
 const { pool } = require('../helpers/NeonHelper');
 const { repairTextFields } = require('../helpers/TextHelper');
 require('dotenv').config();
@@ -39,6 +40,7 @@ exports.index = async (req, res) => {
             companionPromise
         ]);
         const data = repairTextFields(response.data.data);
+        const relationsPromise = getAnimeRelations(data.title).catch(() => []);
 
         const isDubPage = /-dub$/i.test(slug) || /\(dub\)/i.test(data.title || '');
         let companionData = null;
@@ -90,6 +92,7 @@ exports.index = async (req, res) => {
         const hasDub = mergedEpisodes.some((episode) => episode.dubSlug);
         const hasSub = mergedEpisodes.some((episode) => episode.subSlug);
         const displayData = { ...data, title: (data.title || '').replace(/\s*\(dub\)\s*/i, '').trim() };
+        const relatedAnime = await relationsPromise;
 
 		const dataSidebar = repairTextFields(responseSidebar?.data?.data || []);
 		const getDataSidebar = dataSidebar.sort(() => 0.8 - Math.random()).slice(0, 8);
@@ -123,6 +126,7 @@ exports.index = async (req, res) => {
             hasSub,
             variant: isDubPage ? 'dub' : 'sub',
             getDataSidebar,
+			relatedAnime,
 			currentUser,
 			watchedEpisodeNumbers
 		});

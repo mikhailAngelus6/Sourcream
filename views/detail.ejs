@@ -48,13 +48,13 @@
 							
 							<% if (typeof currentUser !== 'undefined' && currentUser) { %>
 								<div class="detail-watchlist-anchor relative z-[80] mt-3 w-full">
-									<button id="watchlistButton" type="button" data-slug="<%= data.slug %>" data-title="<%= data.title %>" data-image="<%= data.imageUrl %>" aria-label="Open watchlist status" title="Watchlist" aria-expanded="false" class="show-more-button watchlist-text-button w-full">
+									<button id="watchlistButton" type="button" data-slug="<%= data.slug %>" data-title="<%= data.title %>" data-image="<%= data.imageUrl %>" aria-label="Add to watchlist" title="Add to watchlist" aria-haspopup="menu" aria-expanded="false" class="show-more-button watchlist-text-button w-full">
 										<span>Watchlist</span>
 										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.75h12a1 1 0 0 1 1 1v16l-7-4-7 4v-16a1 1 0 0 1 1-1Z" /></svg>
 									</button>
 									<div id="watchlistMenu" class="watchlist-menu detail-watchlist-menu absolute left-1/2 top-full z-[90] mt-2 hidden w-full -translate-x-1/2" role="menu" aria-label="Watchlist status">
 										<% [['planned', 'Planned'], ['watching', 'On Watch'], ['watched', 'Watched'], ['on_hold', 'On Hold'], ['dropped', 'Dropped']].forEach(([value, label]) => { %>
-											<button type="button" role="menuitem" data-watchlist-status="<%= value %>" class="watchlist-status-option"><%= label %></button>
+											<button type="button" role="menuitemradio" aria-checked="false" data-watchlist-status="<%= value %>" class="watchlist-status-option"><%= label %></button>
 										<% }) %>
 									</div>
 								</div>
@@ -173,6 +173,31 @@
 											<%= genre %>
 										</span>
 									<% } }); %>
+								</div>
+							<% } %>
+
+							<% if (Array.isArray(relatedAnime) && relatedAnime.length) { %>
+								<div class="mt-1 flex min-w-0 flex-col gap-2" aria-labelledby="related-anime-heading">
+									<div class="flex items-center justify-between gap-3">
+										<h2 id="related-anime-heading" class="text-[10px] font-bold uppercase tracking-widest text-[var(--k-muted)]">Related seasons</h2>
+										<% if (relatedAnime.length > 2) { %>
+											<button type="button" data-related-toggle aria-expanded="false" aria-controls="relatedAnimeItems" class="shrink-0 rounded-md border border-[var(--k-border)] bg-[var(--k-bg)] px-2 py-1 text-[10px] font-bold text-[var(--k-fg)] transition-colors hover:border-white/40">
+												Show all (<%= relatedAnime.length %>)
+											</button>
+										<% } %>
+									</div>
+									<div id="relatedAnimeItems" class="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
+										<% relatedAnime.forEach((related, index) => { %>
+											<a href="<%= related.url %>" <%= related.isInternal ? '' : 'target="_blank" rel="noopener noreferrer"' %> data-related-item class="<%= index >= 2 ? 'hidden ' : '' %>group flex min-w-0 items-center gap-2 overflow-hidden rounded-lg border border-[var(--k-border)] bg-[var(--k-bg)] p-1.5 transition-colors hover:border-white/40" aria-label="<%= related.relationLabel %>: <%= related.title %>">
+												<img src="<%= related.imageUrl %>" alt="" loading="lazy" class="h-12 w-9 flex-none rounded object-cover" onerror="this.onerror=null; this.src='/assets/images/no-img.jpg';">
+												<span class="min-w-0 flex-1">
+													<span class="block truncate text-[9px] font-bold uppercase tracking-wide text-[var(--k-muted)]"><%= related.relationLabel %></span>
+													<span class="block truncate text-xs font-bold text-[var(--k-fg)]"><%= related.title %></span>
+													<span class="block truncate text-[9px] uppercase text-[var(--k-muted)]"><%= [related.format, related.year, related.episodes ? `${related.episodes} eps` : ''].filter(Boolean).join(' · ') %></span>
+												</span>
+											</a>
+										<% }) %>
+									</div>
 								</div>
 							<% } %>
 

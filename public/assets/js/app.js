@@ -256,10 +256,24 @@ if (watchlistButton) {
 	let pointerCloseTimer;
 	let watchlistCloseTimer;
 	const statusLabels = { planned: 'Planned', watching: 'On Watch', watched: 'Watched', on_hold: 'On Hold', dropped: 'Dropped' };
+	const setWatchlistStatus = status => {
+		const validStatus = statusLabels[status] ? status : '';
+		const label = statusLabels[validStatus] || 'Watchlist';
+		watchlistButton.querySelector('span').textContent = label;
+		watchlistButton.classList.toggle('is-saved', Boolean(validStatus));
+		watchlistButton.dataset.watchlistStatus = validStatus;
+		watchlistButton.setAttribute('aria-label', validStatus ? `Saved to watchlist as ${label}. Change status` : 'Add to watchlist');
+		watchlistButton.title = validStatus ? `Saved to watchlist · ${label}` : 'Add to watchlist';
+		watchlistMenu?.querySelectorAll('[data-watchlist-status]').forEach(option => {
+			const isSelected = option.dataset.watchlistStatus === validStatus;
+			option.classList.toggle('is-selected', isSelected);
+			option.setAttribute('aria-checked', String(isSelected));
+		});
+	};
 	fetch(`/api/watchlist/${encodeURIComponent(watchlistButton.dataset.slug)}/status`)
 		.then(response => response.ok ? response.json() : null)
 		.then(result => {
-			if (result?.status && statusLabels[result.status]) watchlistButton.querySelector('span').textContent = statusLabels[result.status];
+			setWatchlistStatus(result?.status);
 		})
 		.catch(() => {});
 	const closeWatchlistMenu = () => {
@@ -303,8 +317,10 @@ if (watchlistButton) {
 	window.addEventListener('scroll', closeWatchlistMenu, { passive: true });
 	watchlistMenu?.querySelectorAll('[data-watchlist-status]').forEach(option => {
 		option.addEventListener('click', async () => {
+			if (watchlistButton.dataset.saving === 'true') return;
 			const selectedStatus = option.textContent.trim();
-			watchlistButton.querySelector('span').textContent = selectedStatus;
+			watchlistButton.dataset.saving = 'true';
+			watchlistMenu.querySelectorAll('[data-watchlist-status]').forEach(item => { item.disabled = true; });
 			closeWatchlistMenu();
 			showToast(`Saving as ${selectedStatus}...`);
 			try {
@@ -316,13 +332,29 @@ if (watchlistButton) {
 				if (response.status === 401) return window.location.href = '/login';
 				const result = await response.json();
 				if (!result.success) throw new Error(result.message || 'Could not save your watchlist.');
+				setWatchlistStatus(option.dataset.watchlistStatus);
 				showToast(`Watchlist saved as ${selectedStatus}`);
 			} catch (error) {
 				showToast(error.message || 'Could not save your watchlist.');
+			} finally {
+				delete watchlistButton.dataset.saving;
+				watchlistMenu.querySelectorAll('[data-watchlist-status]').forEach(item => { item.disabled = false; });
 			}
 		});
 	});
 }
+
+document.querySelectorAll('[data-related-toggle]').forEach(toggle => {
+	const list = document.getElementById(toggle.getAttribute('aria-controls'));
+	if (!list) return;
+	const hiddenItems = Array.from(list.querySelectorAll('[data-related-item]')).slice(2);
+	toggle.addEventListener('click', () => {
+		const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+		hiddenItems.forEach(item => item.classList.toggle('hidden', !expanded));
+		toggle.setAttribute('aria-expanded', String(expanded));
+		toggle.textContent = expanded ? 'Show less' : `Show all (${list.querySelectorAll('[data-related-item]').length})`;
+	});
+});
 
 // Add a watchlist menu to every anime card without nesting controls inside its link.
 (function setupCardWatchlists() {
@@ -336,13 +368,22 @@ if (watchlistButton) {
 	const statusLabels = Object.fromEntries(statusOptions);
 	const savedStatuses = new Map();
 	let savedStatusesReady = false;
+	const setMenuSelection = (menu, selectedStatus) => {
+		menu?.querySelectorAll('[data-watchlist-status]').forEach(option => {
+			const isSelected = option.dataset.watchlistStatus === selectedStatus;
+			option.classList.toggle('is-selected', isSelected);
+			option.setAttribute('aria-checked', String(isSelected));
+		});
+	};
 	const applySavedStatus = host => {
 		if (host.dataset.watchlistChanged === 'true') return;
 		const status = host.dataset.watchlistStatus || savedStatuses.get(host.dataset.animeSlug) || '';
 		const toggle = host.querySelector('.card-watchlist-toggle');
 		if (!toggle) return;
 		toggle.querySelector('span').textContent = statusLabels[status] || 'Watchlist';
+		toggle.classList.toggle('is-saved', Boolean(statusLabels[status]));
 		toggle.setAttribute('aria-label', `${status ? 'Change' : 'Add'} ${host.dataset.animeTitle || 'Anime'} ${status ? 'watchlist status' : 'to watchlist'}`);
+		setMenuSelection(host.querySelector('.card-watchlist-menu'), status);
 	};
 	const attachCardWatchlist = card => {
 		const match = card.getAttribute('href').match(/^\/anime\/([^/?#]+)/);
@@ -387,7 +428,8 @@ if (watchlistButton) {
 			option.type = 'button';
 			option.className = 'card-watchlist-option';
 			option.dataset.watchlistStatus = status;
-			option.setAttribute('role', 'menuitem');
+			option.setAttribute('role', 'menuitemradio');
+			option.setAttribute('aria-checked', 'false');
 			option.textContent = label;
 			menu.append(option);
 		});
@@ -473,6 +515,7 @@ if (watchlistButton) {
 				const result = await response.json();
 				if (!result.success) throw new Error(result.message || 'Could not save your watchlist.');
 				toggle.querySelector('span').textContent = label;
+				toggle.classList.add('is-saved');
 				if (savedItem) {
 					savedItem.dataset.watchlistStatus = option.dataset.watchlistStatus;
 					const statusBadge = savedItem.querySelector('.watchlist-status-badge');
@@ -481,6 +524,7 @@ if (watchlistButton) {
 				}
 				host.dataset.watchlistStatus = option.dataset.watchlistStatus;
 				host.dataset.watchlistChanged = 'true';
+				setMenuSelection(menu, option.dataset.watchlistStatus);
 				savedStatuses.set(slug, option.dataset.watchlistStatus);
 				showToast(`Watchlist saved as ${label}`);
 			} catch (error) {

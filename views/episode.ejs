@@ -117,36 +117,6 @@
 					<h1 class="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-black dark:text-white leading-snug">
 						<%= animeTitle %> Episode <%= ((currentSlug || '').match(/episode-(\d+(?:\.\d+)?)/i) || [])[1] || '' %>
 					</h1>
-
-					<!-- Cleaned Synopsis Content -->
-					<%
-						const rawSynopsis = (animeDetail?.description || data.description || '').replace(/Animasu/gi, 'Sourcream').trim();
-						const synopsisText = rawSynopsis.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-						const isScraperSpam = /^watch\s+(?:full\s+)?episodes?\b/i.test(synopsisText)
-							|| /(?:download\b.*\b(?:english\s+subbed|eng\s+sub)|stream\b.*\b(?:9anime|gogoanime)|\bat\s+(?:9anime|gogoanime)\b)/i.test(synopsisText);
-						const displayDesc = !synopsisText || synopsisText === '-' || isScraperSpam ? '' : synopsisText;
-					%>
-
-					<% if (displayDesc) { %>
-						<div class="pt-3 border-t-2 border-black/10 dark:border-white/10">
-							<h3 class="text-[10px] uppercase tracking-wider font-black text-neutral-500 dark:text-neutral-400 mb-2">Anime Synopsis</h3>
-							<div id="synopsis-box" class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-h-24 overflow-hidden relative transition-all duration-300">
-								<p><%= displayDesc %></p>
-								<div id="synopsis-gradient" class="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white dark:from-[#181920] to-transparent pointer-events-none"></div>
-							</div>
-							<button id="toggle-synopsis" type="button" class="mt-2 text-xs font-black text-violet-600 dark:text-[#FACC15] hover:underline inline-flex items-center gap-1">
-								<span>Read more</span>
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5 transition-transform duration-200" id="synopsis-arrow">
-								  <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
-								</svg>
-							</button>
-						</div>
-					<% } else { %>
-						<div class="pt-3 border-t border-[var(--k-border)]">
-							<h3 class="text-[10px] uppercase tracking-wider font-semibold text-[var(--k-muted)] mb-2">Anime Synopsis</h3>
-							<p class="text-xs sm:text-sm text-[var(--k-muted)]">No synopsis available.</p>
-						</div>
-					<% } %>
 				</div>
 
 				<% const currentEpisodeMatch = (currentSlug || '').match(/episode-(\d+(?:\.\d+)?)/i); const currentEpisodeNumber = currentEpisodeMatch ? Number(currentEpisodeMatch[1]) : null; const isCurrentWatched = currentEpisodeNumber !== null && watchedEpisodeNumbers.includes(currentEpisodeNumber); %>
@@ -265,30 +235,6 @@
     <%- include('partials/script'); %>
 
     <script>
-        // Synopsis toggle
-        const toggleBtn = document.getElementById('toggle-synopsis');
-        const synopsisBox = document.getElementById('synopsis-box');
-        const synopsisGradient = document.getElementById('synopsis-gradient');
-        const synopsisArrow = document.getElementById('synopsis-arrow');
-
-        if (toggleBtn && synopsisBox) {
-            let expanded = false;
-            toggleBtn.addEventListener('click', () => {
-                expanded = !expanded;
-                if (expanded) {
-                    synopsisBox.classList.remove('max-h-24');
-                    synopsisGradient?.classList.add('hidden');
-                    toggleBtn.querySelector('span').textContent = 'Show less';
-                    synopsisArrow?.classList.add('rotate-180');
-                } else {
-                    synopsisBox.classList.add('max-h-24');
-                    synopsisGradient?.classList.remove('hidden');
-                    toggleBtn.querySelector('span').textContent = 'Read more';
-                    synopsisArrow?.classList.remove('rotate-180');
-                }
-            });
-        }
-
         // Range chunk tabs & search filtering
         const tabs = document.querySelectorAll('.ep-chunk-tab');
         const epSearchInput = document.getElementById('epSearchInput');
