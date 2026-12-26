@@ -8,6 +8,11 @@ on:
     paths:
       - 'App-Flutter/sourcream/**'
       - '.github/workflows/build-app.yml'
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build-android:
@@ -117,3 +122,33 @@ jobs:
         with:
           name: sourcream-windows
           path: sourcream-windows.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-android, build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Collect release files
+        run: |
+          mkdir -p dist
+          find release-assets -type f \( -name "*.apk" -o -name "*.tar.gz" -o -name "*.zip" \) -exec cp {} dist/ \;
+          ls -la dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Sourcream v1.0.0
+          body: |
+            Standalone Sourcream app builds:
+            - **Android:** `app-release.apk`
+            - **Linux:** `sourcream-linux.tar.gz`
+            - **Windows:** `sourcream-windows.zip`
+          files: dist/*
+          draft: false
+          prerelease: false
