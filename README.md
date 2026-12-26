@@ -22,7 +22,7 @@ The `DATABASE_URL` value must be a PostgreSQL connection string. Keep `.env` pri
 ## Flutter setup
 
 ```bash
-cd App-Flutter/fucknime
+cd App-Flutter/sourcream
 flutter pub get
 flutter run --dart-define=API_BASE_URL=http://localhost:3000/v1
 ```
