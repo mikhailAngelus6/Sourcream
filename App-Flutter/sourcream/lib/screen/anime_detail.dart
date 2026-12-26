@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:provider/provider.dart';
 import '../theme_provider.dart';
-import '../config.dart';
+import '../services/anime_service.dart';
 import 'anime_episode.dart';
 import '../app_tokens.dart';
 
@@ -28,27 +26,15 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
 
   Future<void> fetchAnimeDetail() async {
     try {
-      final response = await http.get(
-        Uri.parse('${ApiConfig.baseUrl}/detail/${widget.slug}'),
-        headers: {
-          'x-api-key': ApiConfig.apiKey,
-        },
-      );
-
-      if (response.statusCode == 200) {
-        final jsonResponse = json.decode(response.body);
-        setState(() {
-          animeDetail = jsonResponse['data'];
-          isLoading = false;
-        });
-      } else {
-        throw Exception('Gagal mengambil data');
-      }
+      final jsonResponse = await AnimeService.getDetail(widget.slug);
+      setState(() {
+        animeDetail = jsonResponse['data'];
+        isLoading = false;
+      });
     } catch (e) {
       setState(() {
         isLoading = false;
       });
-      print('Error: $e');
     }
   }
 

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:provider/provider.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import '../theme_provider.dart';
-import '../config.dart';
+import '../services/anime_service.dart';
 import 'anime_detail.dart';
 import '../app_tokens.dart';
 
@@ -30,35 +28,20 @@ class _AnimeHomeScreenState extends State<AnimeHomeScreen> {
 
   Future<void> fetchAnimeList() async {
     try {
-      final response = await http.get(
-        Uri.parse('${ApiConfig.baseUrl}/list?order=default'),
-        headers: {'x-api-key': ApiConfig.apiKey},
-      );
-      final terbaruResponse = await http.get(
-        Uri.parse('${ApiConfig.baseUrl}/list?order=update'),
-        headers: {'x-api-key': ApiConfig.apiKey},
-      );
-      final populerResponse = await http.get(
-        Uri.parse('${ApiConfig.baseUrl}/list?order=populer'),
-        headers: {'x-api-key': ApiConfig.apiKey},
-      );
-      final ratingResponse = await http.get(
-        Uri.parse('${ApiConfig.baseUrl}/list?order=rating'),
-        headers: {'x-api-key': ApiConfig.apiKey},
-      );
+      final results = await Future.wait([
+        AnimeService.getList(order: 'default'),
+        AnimeService.getList(order: 'update'),
+        AnimeService.getList(order: 'populer'),
+        AnimeService.getList(order: 'rating'),
+      ]);
 
-      if (response.statusCode == 200 &&
-          terbaruResponse.statusCode == 200 &&
-          populerResponse.statusCode == 200 &&
-          ratingResponse.statusCode == 200) {
-        setState(() {
-          animeList = json.decode(response.body)['data'];
-          terbaruList = (json.decode(terbaruResponse.body)['data'] as List).take(4).toList();
-          populerList = (json.decode(populerResponse.body)['data'] as List).take(4).toList();
-          ratingList = (json.decode(ratingResponse.body)['data'] as List).take(4).toList();
-          isLoading = false;
-        });
-      }
+      setState(() {
+        animeList = (results[0]['data'] as List?) ?? [];
+        terbaruList = ((results[1]['data'] as List?) ?? []).take(4).toList();
+        populerList = ((results[2]['data'] as List?) ?? []).take(4).toList();
+        ratingList = ((results[3]['data'] as List?) ?? []).take(4).toList();
+        isLoading = false;
+      });
     } catch (e) {
       setState(() {
         isLoading = false;

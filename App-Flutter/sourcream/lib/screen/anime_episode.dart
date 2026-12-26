@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:provider/provider.dart';
 import '../theme_provider.dart';
-import '../config.dart';
+import '../services/anime_service.dart';
 import '../app_tokens.dart';
 
 class AnimeEpisodeScreen extends StatefulWidget {
@@ -28,42 +26,13 @@ class _AnimeEpisodeScreenState extends State<AnimeEpisodeScreen> {
   }
 
   Future<void> fetchEpisode() async {
-    final String apiUrl = '${ApiConfig.baseUrl}/episode/${widget.episodeSlug}';
-
     try {
-      final response = await http.get(
-        Uri.parse(apiUrl),
-        headers: {
-          'x-api-key': ApiConfig.apiKey,
-        },
-      ).timeout(
-        const Duration(seconds: 10),
-        onTimeout: () {
-          throw Exception("Request timeout");
-        },
-      );
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        
-        if (data['success'] == true && data['data'] != null) {
-          setState(() {
-            animeEpisode = data['data'];
-            isLoading = false;
-          });
-        } else {
-          setState(() {
-            animeEpisode = null;
-            isLoading = false;
-          });
-        }
-      } else {
-        setState(() {
-          animeEpisode = null;
-          isLoading = false;
-        });
-      }
+      final data = await AnimeService.getEpisode(widget.episodeSlug);
+      setState(() {
+        animeEpisode = data['data'];
+        isLoading = false;
+      });
     } catch (e) {
-      print("Error fetching episode: $e");
       setState(() {
         animeEpisode = null;
         isLoading = false;

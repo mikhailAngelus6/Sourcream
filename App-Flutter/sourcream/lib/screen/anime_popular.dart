@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:provider/provider.dart';
 import '../theme_provider.dart';
-import '../config.dart';
+import '../services/anime_service.dart';
 import 'anime_detail.dart';
 import '../app_tokens.dart';
 
@@ -25,18 +23,8 @@ class _AnimePopularScreenState extends State<AnimePopularScreen> {
   }
 
   Future<List<dynamic>> fetchAnimeList() async {
-    final response = await http.get(
-      Uri.parse('${ApiConfig.baseUrl}/list?order=populer&page=$currentPage'),
-      headers: {
-        'x-api-key': ApiConfig.apiKey,
-      },
-    );
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      return data['data'];
-    } else {
-      throw Exception('Failed to load anime list');
-    }
+    final data = await AnimeService.getList(order: 'populer', page: currentPage);
+    return (data['data'] as List?) ?? [];
   }
 
   void changePage(int newPage) {
