@@ -2,14 +2,6 @@ name: Build Sourcream App
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'App-Flutter/sourcream/**'
-      - '.github/workflows/build-app.yml'
-    tags:
-      - 'v*'
 
 permissions:
   contents: write
