@@ -49,16 +49,21 @@ function formatEpisodeReleaseDate(value) {
 exports.index = async (req, res) => {
     try {
         const fetchSection = async (order) => {
-            try {
-                const r = await apiClient.get(`${process.env.BASE_URL}/v1/list?order=${order}`, {
-                    headers: { 'x-api-key': process.env.API_KEY },
-                    timeout: 10000
-                });
-                return repairTextFields((r.data?.data || []).slice(0, 10));
-            } catch (err) {
-                console.error(`Failed to fetch section ${order}:`, err.message);
-                return [];
+            const maxAttempts = 2;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                try {
+                    const r = await apiClient.get(`${process.env.BASE_URL}/v1/list?order=${order}`, {
+                        headers: { 'x-api-key': process.env.API_KEY },
+                        timeout: 20000
+                    });
+                    const items = repairTextFields((r.data?.data || []).slice(0, 10));
+                    if (items.length > 0 || attempt === maxAttempts) return items;
+                } catch (err) {
+                    console.error(`Failed to fetch section ${order} (attempt ${attempt}/${maxAttempts}):`, err.message);
+                    if (attempt === maxAttempts) return [];
+                }
             }
+            return [];
         };
 
         const fetchAlphabet = async () => {

@@ -6,6 +6,25 @@ const { setCache } = require('../../middlewares/CacheAPI');
 const httpsAgent = new https.Agent({ rejectUnauthorized: false });
 const GOGO_BASE = 'https://ww4.gogoanimes.fi';
 
+async function fetchUpstream(url, config = {}, retries = 2) {
+  let lastError;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      return await axios.get(url, {
+        ...config,
+        httpsAgent,
+        timeout: config.timeout || 15000
+      });
+    } catch (err) {
+      lastError = err;
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      }
+    }
+  }
+  throw lastError;
+}
+
 // Known working fallback posters for items that have 0-byte ghost files on Gogoanime CDN
 const POSTER_FALLBACKS = {
   'kaiju-no-8': 'https://ww4.gogoanimes.fi/poster/Kaiju-No-8-Season-2.webp',
@@ -470,12 +489,11 @@ exports.index = async (req, res) => {
     } else if (order === 'movie_terbaru' || order === 'movie' || order === 'movies') {
       // 4. NEW MOVIES: Scrape newest anime movies (new anime films)
       const url = `${GOGO_BASE}/anime-movies.html?page=${page}`;
-      const response = await axios.get(url, {
+      const response = await fetchUpstream(url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
         },
-        httpsAgent,
-        timeout: 12000
+        timeout: 15000
       });
 
       const $ = cheerio.load(response.data);
@@ -508,12 +526,11 @@ exports.index = async (req, res) => {
     } else if (order === 'season' || order === 'musim-baru') {
       // 2. NEW ANIME (Current season): Scrape new season anime series
       const url = `${GOGO_BASE}/new-season.html?page=${page}`;
-      const response = await axios.get(url, {
+      const response = await fetchUpstream(url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
         },
-        httpsAgent,
-        timeout: 12000
+        timeout: 15000
       });
 
       const $ = cheerio.load(response.data);
@@ -625,14 +642,13 @@ exports.index = async (req, res) => {
     } else {
       // 1. LATEST EPISODES: Scrape live newly released episodes
       const url = `${GOGO_BASE}/ajax/page-recent-release?page=${page}&type=1`;
-      const response = await axios.get(url, {
+      const response = await fetchUpstream(url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
           'X-Requested-With': 'XMLHttpRequest',
           'Referer': `${GOGO_BASE}/`
         },
-        httpsAgent,
-        timeout: 12000
+        timeout: 15000
       });
 
       const $ = cheerio.load(response.data);
