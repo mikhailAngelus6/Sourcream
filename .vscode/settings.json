@@ -4,10 +4,13 @@
         "**/node_modules/**": true,
         "**/tmp/**": true
     },
-    "git.enabled": false,
-    "git.autoRefresh": false,
-    "git.autofetch": false
     "git.enabled": true,
     "git.autoRefresh": true,
-    "git.autofetch": true
+    "git.autofetch": true,
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.env.linux": {
+        "NPM_CONFIG_PREFIX": null,
+        "NVM_DIR": "/home/mikhail/.var/app/com.visualstudio.code/config/nvm",
+        "PATH": "/home/mikhail/.var/app/com.visualstudio.code/config/nvm/versions/node/v26.15.1/bin:${env:PATH}"
+    }
 }

@@ -1,7 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const dotenv = require('dotenv');
-const { app, BrowserWindow, dialog, shell } = require('electron');
+const { app, BrowserWindow, dialog, shell, session } = require('electron');
+const { createAdBlocker } = require('./adblock');
 
 // Load .env before requiring ../app so DbHelper/NeonHelper see DATABASE_URL and JWT_SECRET.
 // Order: local project .env (dev) -> OS userData/.env (packaged desktop app).
@@ -18,6 +19,7 @@ const { startServer } = require('../app');
 
 let mainWindow = null;
 let serverHandle = null;
+let adBlocker = null;
 
 function isSameOrigin(targetUrl, baseUrl) {
   try {
@@ -60,9 +62,16 @@ function createWindow(baseUrl) {
     }
   });
 
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+  mainWindow.webContents.setWindowOpenHandler(({ url, referrer }) => {
     if (isSameOrigin(url, baseUrl)) {
       return { action: 'allow' };
+    }
+    if (adBlocker && adBlocker.shouldBlockUrl(url)) {
+      return { action: 'deny' };
+    }
+    // Block popunder / click-hijack tabs opened from third-party video player iframes.
+    if (referrer?.url && !isSameOrigin(referrer.url, baseUrl)) {
+      return { action: 'deny' };
     }
     if (isExternalHttpUrl(url)) {
       shell.openExternal(url);
@@ -73,9 +82,18 @@ function createWindow(baseUrl) {
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (!isSameOrigin(url, baseUrl)) {
       event.preventDefault();
+      if (adBlocker && adBlocker.shouldBlockUrl(url)) {
+        return;
+      }
       if (isExternalHttpUrl(url)) {
         shell.openExternal(url);
       }
+    }
+  });
+
+  mainWindow.webContents.on('will-frame-navigate', (event) => {
+    if (event.url && adBlocker && adBlocker.shouldBlockUrl(event.url)) {
+      event.preventDefault();
     }
   });
 
@@ -89,6 +107,9 @@ function createWindow(baseUrl) {
 async function bootDesktopApp() {
   const userDataDir = app.getPath('userData');
   const chatFile = path.join(userDataDir, 'chat.json');
+
+  adBlocker = createAdBlocker({ userDataDir });
+  adBlocker.attachToSession(session.defaultSession);
 
   // Ensure embedded desktop mode always uses its own local server instead of a hosted BASE_URL.
   serverHandle = await startServer({
