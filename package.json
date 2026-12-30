@@ -1,0 +1,91 @@
+{
+  "name": "sourcream",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "npm run build:css && node app.js",
+    "dev": "concurrently \"npm run watch:css\" \"nodemon app.js\"",
+    "desktop": "npm run build:css && node scripts/launch-desktop.js",
+    "desktop:dev": "concurrently \"npm run watch:css\" \"node scripts/launch-desktop.js\"",
+    "build:css": "npx postcss public/assets/css/tailwind.css -o public/assets/css/styles.css && node scripts/remap-theme.js",
+    "watch:css": "npx postcss public/assets/css/tailwind.css -o public/assets/css/styles.css --watch",
+    "build:desktop:linux": "npm run build:css && electron-builder --linux",
+    "build:desktop:win": "npm run build:css && electron-builder --win",
+    "build:desktop:all": "npm run build:css && electron-builder --linux --win"
+  },
+  "keywords": [],
+  "author": "Fhylabs",
+  "license": "MIT",
+  "description": "Sourcream anime streaming desktop app and web server",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cheerio": "^1.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "marked": "^15.0.6",
+    "node-cache": "^5.1.2",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "nodemon": "^3.1.10",
+    "postcss": "^8.4.49",
+    "postcss-cli": "^11.0.0",
+    "tailwindcss": "^3.4.17"
+  },
+  "build": {
+    "appId": "com.fhylabs.sourcream",
+    "productName": "Sourcream",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "app.js",
+      "electron/**/*",
+      "controllers/**/*",
+      "helpers/**/*",
+      "middlewares/**/*",
+      "routes/**/*",
+      "services/**/*",
+      "views/**/*",
+      "public/**/*",
+      "database/docs.json",
+      "package.json",
+      "!App-Flutter/**/*",
+      "!dist/**/*",
+      "!.git/**/*",
+      "!.env",
+      "!scripts/**/*"
+    ],
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Video",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
