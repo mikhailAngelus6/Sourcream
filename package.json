@@ -15,6 +15,7 @@
   },
   "keywords": [],
   "author": "Fhylabs",
+  "homepage": "https://github.com/mikhailAngelus6/Sourcream",
   "license": "MIT",
   "description": "Sourcream anime streaming desktop app and web server",
   "dependencies": {
@@ -71,6 +72,7 @@
     "linux": {
       "icon": "build/icon.png",
       "category": "Video",
+      "maintainer": "mikhailangelus <dragoon.angelus666@gmail.com>",
       "target": [
         "AppImage",
         "deb"
