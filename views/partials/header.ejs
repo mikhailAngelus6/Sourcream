@@ -1,30 +1,17 @@
-<header class="sticky top-0 z-50 w-full py-3 backdrop-blur-md">
-	<div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+<header class="sticky top-0 z-50 w-full py-2.5 sm:py-3">
+	<div class="header-inner max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 min-w-0">
 
-		<!-- Brand: original logo (unchanged) -->
-		<a href="/" class="flex items-center flex-shrink-0 group py-0.5" aria-label="Sourcream — Anime Streaming">
-			<img src="/assets/images/logo-anime-transparent.png" alt="Sourcream" class="h-9 sm:h-11 md:h-12 w-auto object-contain hidden dark:block transition-transform duration-300 group-hover:-translate-y-0.5">
-			<img src="/assets/images/logo-anime-light.png" alt="Sourcream" class="h-9 sm:h-11 md:h-12 w-auto object-contain block dark:hidden transition-transform duration-300 group-hover:-translate-y-0.5">
+		<!-- Brand: original logo (scales smoothly on narrow screens) -->
+		<a href="/" class="header-brand flex items-center min-w-0 flex-shrink group py-0.5" aria-label="Sourcream — Anime Streaming">
+			<img src="/assets/images/logo-anime-transparent.png" alt="Sourcream" class="h-8 sm:h-10 md:h-11 max-w-full w-auto object-contain hidden dark:block transition-transform duration-300 group-hover:-translate-y-0.5">
+			<img src="/assets/images/logo-anime-light.png" alt="Sourcream" class="h-8 sm:h-10 md:h-11 max-w-full w-auto object-contain block dark:hidden transition-transform duration-300 group-hover:-translate-y-0.5">
 		</a>
 
-		<!-- Nav links -->
-		<nav class="hidden lg:flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide">
-			<a href="/terbaru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Latest</a>
-			<a href="/musim-baru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Newest</a>
-			<a href="/populer" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Popular</a>
-			<a href="/movies?order=terbaru" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors whitespace-nowrap">Movie Latest</a>
-			<a href="/movies?order=populer" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors whitespace-nowrap">Movie Popular</a>
-			<a href="/docs" class="px-2 py-1.5 rounded-full hover:bg-[var(--k-fg)] hover:text-[var(--k-bg)] transition-colors">Docs</a>
-			<% if (!(typeof currentUser !== 'undefined' && currentUser)) { %>
-				<a href="/login" class="kryo-btn-accent header-signin-icon" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></a>
-			<% } %>
-		</nav>
-
 		<!-- Right side controls -->
-		<div class="flex items-center gap-2">
+		<div class="header-actions flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
 			<button id="headerSearchBackdrop" type="button" aria-label="Close search" class="header-search-backdrop" tabindex="-1"></button>
 			<form id="headerSearchForm" action="/pencarian" method="GET" class="header-search-form flex items-center overflow-visible opacity-0 -translate-x-2 pointer-events-none" aria-hidden="true">
-				<div class="relative w-[min(58vw,280px)]">
+				<div class="relative w-[min(90vw,34rem)]">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50">
 						<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
 					</svg>
@@ -48,7 +35,7 @@
 					</button>
 				</form>
 			<% } else { %>
-				<a href="/login" class="kryo-btn-accent header-signin-icon lg:hidden" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></a>
+				<a href="/login" class="kryo-btn-accent header-signin-icon" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></a>
 			<% } %>
 
 			<button id="cover-censor-toggle" type="button" class="header-action-icon cover-censor-toggle inline-flex items-center justify-center rounded-lg cursor-pointer" data-user-id="<%= typeof currentUser !== 'undefined' && currentUser ? currentUser.id : '' %>" data-censor-enabled="<%= typeof currentUser !== 'undefined' && currentUser ? currentUser.censor_mature_covers : '' %>" aria-label="Censor mature covers" aria-pressed="false" title="Censor mature covers">

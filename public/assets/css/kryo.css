@@ -2221,3 +2221,164 @@ html.dark .card-watchlist-menu .card-watchlist-option.is-selected {
   background: rgba(235,240,242,.14) !important;
   color: #fff !important;
 }
+
+/* ---------- Flexible responsive polish (mobile, split-screen, desktop) ---------- */
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+body {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)) !important;
+}
+body.episode-watch-page {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)) !important;
+}
+header {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+header > div,
+main {
+  width: 100% !important;
+  max-width: 72rem !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(0.75rem, 2.5vw, 1.5rem) !important;
+  padding-right: clamp(0.75rem, 2.5vw, 1.5rem) !important;
+  box-sizing: border-box !important;
+}
+header .header-inner {
+  gap: clamp(0.5rem, 2vw, 1rem) !important;
+}
+header .header-brand {
+  min-width: 0 !important;
+  flex: 0 1 auto !important;
+  max-width: 62% !important;
+}
+header .header-brand img {
+  height: clamp(1.65rem, 4.2vw, 2.65rem) !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+header .header-actions {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(0.3rem, 1vw, 0.5rem) !important;
+}
+header .header-action-icon,
+header .header-signin-icon {
+  width: clamp(2.05rem, 5vw, 2.45rem) !important;
+  min-width: clamp(2.05rem, 5vw, 2.45rem) !important;
+  max-width: clamp(2.05rem, 5vw, 2.45rem) !important;
+  height: clamp(2.05rem, 5vw, 2.45rem) !important;
+  min-height: clamp(2.05rem, 5vw, 2.45rem) !important;
+  max-height: clamp(2.05rem, 5vw, 2.45rem) !important;
+  flex: 0 0 auto !important;
+}
+main > section,
+main .group\/slider {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.slider-track {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+.slider-track > div {
+  width: clamp(138px, 31vw, 210px) !important;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .slider-track > div {
+    width: clamp(152px, 24vw, 196px) !important;
+  }
+}
+@media (min-width: 1024px) {
+  .slider-track > div {
+    width: 210px !important;
+  }
+}
+.slider-btn-prev {
+  left: 0.35rem !important;
+}
+.slider-btn-next {
+  right: 0.35rem !important;
+}
+/* Floating bottom dock stays centered, wraps cleanly on narrow screens, and never clips items */
+.kryo-dock {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom)) !important;
+  transform: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: calc(100% - 1.25rem) !important;
+  gap: 0.25rem !important;
+  padding: 0.35rem 0.45rem !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+.kryo-dock a,
+.kryo-dock button {
+  flex: 0 0 auto !important;
+  padding: clamp(0.32rem, 0.9vw, 0.45rem) clamp(0.5rem, 1.4vw, 0.85rem) !important;
+  font-size: clamp(0.68rem, 1.4vw, 0.78rem) !important;
+  line-height: 1.2 !important;
+}
+html.dark .kryo-dock .kryo-dock-account {
+  width: clamp(1.95rem, 4.5vw, 2.35rem) !important;
+  height: clamp(1.95rem, 4.5vw, 2.35rem) !important;
+  padding: 0.3rem !important;
+  justify-content: center !important;
+}
+html.dark .kryo-dock .kryo-dock-account svg {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+@media (max-width: 679px) {
+  body {
+    padding-bottom: calc(6.75rem + env(safe-area-inset-bottom)) !important;
+  }
+  .kryo-dock {
+    bottom: calc(0.65rem + env(safe-area-inset-bottom)) !important;
+    max-width: calc(100% - 1rem) !important;
+    padding: 0.3rem 0.35rem !important;
+    gap: 0.2rem !important;
+  }
+  .back-to-top-btn {
+    right: 0.75rem !important;
+    bottom: calc(6.25rem + env(safe-area-inset-bottom)) !important;
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+  }
+}
+@media (min-width: 680px) and (max-width: 960px) {
+  .back-to-top-btn {
+    right: 0.75rem !important;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+  }
+}
+@media (max-width: 480px) {
+  header .header-brand {
+    max-width: 54% !important;
+  }
+}
+

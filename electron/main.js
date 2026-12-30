@@ -49,8 +49,8 @@ function createWindow(baseUrl) {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
-    minWidth: 960,
-    minHeight: 600,
+    minWidth: 360,
+    minHeight: 480,
     backgroundColor: '#171717',
     autoHideMenuBar: true,
     icon: resolveAppIcon(),

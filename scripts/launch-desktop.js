@@ -15,7 +15,10 @@ if (process.platform === 'linux') {
   }
 }
 
-const child = spawn(electronPath, args, { stdio: 'inherit' });
+const env = { ...process.env };
+delete env.ELECTRON_RUN_AS_NODE;
+
+const child = spawn(electronPath, args, { stdio: 'inherit', env });
 
 child.on('exit', (code, signal) => {
   if (signal) {
