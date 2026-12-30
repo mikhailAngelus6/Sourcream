@@ -1,0 +1,103 @@
+name: Build Sourcream Desktop (Linux & Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'App-Flutter/**'
+      - '**.md'
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build Linux (.AppImage & .deb)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build CSS and Linux installers
+        run: npm run build:desktop:linux
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload Linux installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: sourcream-linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+
+  build-windows:
+    name: Build Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build CSS and Windows installers
+        run: npm run build:desktop:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: sourcream-windows
+          path: |
+            dist/*.exe
+
+  publish-release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Collect installers
+        run: |
+          mkdir -p release-files
+          find release-assets -type f \( -name "*.AppImage" -o -name "*.deb" -o -name "*.exe" \) -exec cp {} release-files/ \;
+          ls -lh release-files
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Sourcream ${{ github.ref_name }}
+          body: |
+            Sourcream desktop app builds (Express.js + Electron):
+            - **Linux:** `.AppImage` & `.deb`
+            - **Windows:** `.exe` (NSIS installer & portable)
+
+            > Note: Database credentials are not bundled inside release binaries. To connect PostgreSQL for personal use, place your `.env` in your OS userData folder (`~/.config/sourcream/.env` on Linux, `%APPDATA%\sourcream\.env` on Windows).
+          files: release-files/*
+          draft: false
+          prerelease: false

@@ -1,5 +1,19 @@
+const fs = require('fs');
 const path = require('path');
+const dotenv = require('dotenv');
 const { app, BrowserWindow, dialog, shell } = require('electron');
+
+// Load .env before requiring ../app so DbHelper/NeonHelper see DATABASE_URL and JWT_SECRET.
+// Order: local project .env (dev) -> OS userData/.env (packaged desktop app).
+dotenv.config();
+const userEnvPath = path.join(app.getPath('userData'), '.env');
+if (fs.existsSync(userEnvPath)) {
+  dotenv.config({ path: userEnvPath });
+}
+if (!process.env.DATABASE_URL) {
+  console.log(`[desktop] To connect PostgreSQL in packaged mode, place your .env at: ${userEnvPath}`);
+}
+
 const { startServer } = require('../app');
 
 let mainWindow = null;
